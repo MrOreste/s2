@@ -454,7 +454,7 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="test" class="view" hidden>
-  <div class="card"><div class="nextck"><small>Next check</small><b>To be announced</b><span>Multiplying and dividing fractions, BIDMAS with fractions</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
+  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>S2A: Wed 16 Dec · S2B: Thu 17 Dec</b><span>Rounding (decimal places and significant figures), significant figures and precision, adding/subtracting fractions, multiplying/dividing fractions</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
 </section>
 </main>
 <footer>S2 Maths with Mr Oreste</footer>
@@ -1073,7 +1073,7 @@ gameHub($('#gpick'),$('#gpanel'),{
   pz:{topic:'Fractions',title:'Pizza Shop',emo:'🍕',desc:'Serve fraction orders fast for big tips.',cls:'g-orange',run:pizzaShop}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Check", "date": "date to be announced", "short": "To be announced", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Summative test", "date": "S2A Wed 16 Dec · S2B Thu 17 Dec", "short": "16–17 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
 const sheetRow=([,,t,id,ans,tag,kind])=>`<div class="sheet${kind==='test'?' testrow':''}"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
