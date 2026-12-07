@@ -37,6 +37,10 @@ p{margin:.4rem 0}
 .sheet .name{flex:1;min-width:160px}
 .sheet .name b{display:block;font-weight:600}
 .sheet .name span{font-size:.85rem;color:var(--mute)}
+.sheet.testrow{background:#FFF4CC;border:1px solid #F2D27A;border-radius:12px;padding:10px 12px;margin:4px 0}
+.sheet.testrow .ico{background:#FFC83D;color:#3B2600}
+.sheet.testrow+.sheet{border-top:0}
+.ckbig .sheet{align-self:stretch}
 .tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--amberbg);color:var(--amber);vertical-align:middle;margin-left:4px}
 .btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 16px;background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;font-size:.95rem}
 .btn:hover{filter:brightness(1.08)}
@@ -543,9 +547,10 @@ function quiz(el,makeList,intro){
 <script>
 /* [week, lesson(s), topic, sheet file, answers file ('' = none), class tag ('' = both classes)] — newest lesson shows first */
 const SHEETS=[
+ [15,'47','Dividing fractions by fractions','S2_Fraction-div-fraction_L47.pdf','S2_Fraction-div-fraction_answers_L47.pdf',''],
  [12,'45','Multiplying fractions','S2_Multiplying-fractions_L45.pdf','',''],
  [12,'44','Multiplying a fraction by a whole number','S2_Fraction-x-whole-number_L44.pdf','S2_Fraction-x-whole-number_answers_L44.pdf',''],
- [11,'43','Fractions Check: fix your mistakes (legend and answers)','S2_Fractions-Check-legend-answers_L43.pdf','',''],
+ [11,'43','Fractions Check: fix your mistakes (legend and answers)','S2_Fractions-Check-legend-answers_L43.pdf','','','test'],
  [11,'43','Fractions and LCM: practice bank','S2_Fractions-LCM-practice-bank_L43.pdf','S2_Fractions-LCM-practice-bank_answers_L43.pdf','S2B'],
  [11,'40','Adding and subtracting fractions','S2_Add-subtract-fractions_L40.pdf','S2_Add-subtract-fractions_answers_L40.pdf',''],
  [10,'39','Equivalent fractions','S2_Equivalent-fractions_L39.pdf','S2_Equivalent-fractions_answers_L39.pdf',''],
@@ -1067,8 +1072,8 @@ gameHub($('#gpick'),$('#gpanel'),{
   pz:{topic:'Fractions',title:'Pizza Shop',emo:'🍕',desc:'Serve fraction orders fast for big tips.',cls:'g-orange',run:pizzaShop}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–13", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13], "current": true, "practice": null, "check": {"name": "Check", "date": "date to be announced", "short": "To be announced", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
-const sheetRow=([,,t,id,ans,tag])=>`<div class="sheet"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Check", "date": "date to be announced", "short": "To be announced", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
+const sheetRow=([,,t,id,ans,tag,kind])=>`<div class="sheet${kind==='test'?' testrow':''}"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
 (()=>{const used=new Set();let h='';
@@ -1108,7 +1113,7 @@ function openBlock(i){const b=SITE.blocks[i],c=b.check;const list=weeksHtml(b.we
   const pr=b.practice?`<a class="pcard prac" href="#practice" data-chip="${b.practice}"><span class="pi">${ico(IC.pen)}</span><span><b>Practise these topics</b><small>New questions every time</small></span></a>`:'';
   openPop(`<div class="pophead"><small>${b.label}</small><h2 id="poptitle">${b.topic}</h2><p class="small" style="margin:.2rem 0 0">${b.detail}</p></div>${ck||pr?`<div class="popacts">${ck}${pr}</div>`:''}${list||'<p class="soonbox">New sheets coming soon</p>'}`)}
 function openCheck(i){const b=SITE.blocks[i],c=b.check;
-  openPop(`<div class="ckbig"><span class="pi" style="background:${c.done?'var(--goodbg)':'#FFC83D'};color:${c.done?'var(--good)':'#3B2600'}">${ico(c.done?IC.tick:IC.flag,26)}</span><small class="small">${c.done?'Done':'Coming up'}</small><h2 id="poptitle" style="color:var(--ink);margin:0">${c.name} · ${c.date}</h2><p class="small" style="font-size:1rem">${b.detail}</p>${c.done?'':'<a class="btn" href="#test">Test prep</a>'}</div>`,true)}
+  openPop(`<div class="ckbig"><span class="pi" style="background:${c.done?'var(--goodbg)':'#FFC83D'};color:${c.done?'var(--good)':'#3B2600'}">${ico(c.done?IC.tick:IC.flag,26)}</span><small class="small">${c.done?'Done':'Coming up'}</small><h2 id="poptitle" style="color:var(--ink);margin:0">${c.name} · ${c.date}</h2><p class="small" style="font-size:1rem">${b.detail}</p>${c.done?'':'<a class="btn" href="#test">Test prep</a>'}${SHEETS.filter(x=>x[6]==='test'&&b.weeks.includes(x[0])).map(sheetRow).join('')}</div>`,true)}
 
 $('#mapin').addEventListener('click',e=>{const t=e.target.closest('.stop');if(!t||t.disabled)return;if(t.dataset.blk)openBlock(+t.dataset.blk);else if(t.dataset.chk)openCheck(+t.dataset.chk)});
 $('#pop').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePop();return}
