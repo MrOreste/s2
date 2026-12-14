@@ -1446,7 +1446,6 @@ function chocBar(root,key){
 function flipFactory(root,key){
   const SPEED=[0,40,46,44,44,46,56],LEN=[0,2,2,3,4,5,5],LVTXT={2:'Whole numbers too!',3:'Chains of 3!',4:'Chains of 4!',5:'Chains of 5!',6:'Top speed!'};
   root.innerHTML=`<div class="stage fl"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
-   <p class="flrule">Flip the number <b>after ÷</b> · <b>×</b> flip nothing</p>
    <div class="belt"><div class="track"></div><div class="mach" aria-hidden="true"><span>⚙️</span><small>×</small></div></div>
    <div class="flmsg" aria-live="polite">Tap a number to flip it. Tap again to flip it back.</div></div>`;
   const stage=$('.stage',root),belt=$('.belt',root),track=$('.track',root),msg=$('.flmsg',root);
