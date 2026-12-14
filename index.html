@@ -420,7 +420,14 @@ h3.gfold:first-child{margin-top:.4rem}
 .seg{display:flex;padding:4px;border-radius:14px;background:var(--tealbg);margin:0 0 14px}
 .seg a{flex:1;text-align:center;padding:9px 0;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
 .seg a.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-/* test prep: coming soon */
+/* practice folders */
+.pfolds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:.5rem 0 .8rem}
+.pfold{font:inherit;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.pfold .emo{font-size:1.3rem;line-height:1}
+.pfold b{font-weight:600;font-size:.92rem;line-height:1.2}
+.pfold.on{border-color:var(--teal);background:var(--tealbg)}.pfold.on b{color:var(--teal)}
+#pchips{padding-top:.6rem;border-top:1px solid var(--line)}
+/* test prep */
 .nextck{background:var(--sky);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .nextck small{display:block;color:var(--soft)}
 .nextck b{display:block;font-size:1.35rem}
@@ -554,7 +561,7 @@ h3.gfold:first-child{margin-top:.4rem}
 
 <section id="practice" class="view" hidden>
   <div class="card"><h2>Practice</h2><p class="small">Pick a topic. Type fractions like <b>7/12</b>.</p>
-    <div class="chips" id="pchips"></div><div id="ppanel"></div></div>
+    <div class="pfolds" id="pfolds"></div><div class="chips" id="pchips"></div><div id="ppanel"></div></div>
 </section>
 
 <section id="games" class="view" hidden>
@@ -570,7 +577,7 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="test" class="view" hidden>
-  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>S2A: Wed 16 Dec · S2B: Thu 17 Dec</b><span>Rounding (decimal places and significant figures), significant figures and precision, adding/subtracting fractions, multiplying/dividing fractions</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
+  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>S2A: Wed 16 Dec · S2B: Thu 17 Dec</b><span>Rounding (decimal places and significant figures), significant figures and precision, adding/subtracting fractions, multiplying/dividing fractions, mixed expressions with fractions (BIDMAS)</span></div><h2>Test prep: practice round</h2><div id="quiz"></div></div>
 </section>
 </main>
 <footer>S2 Maths with Mr Oreste</footer>
@@ -893,14 +900,108 @@ function bidmasStep(el){const EX=['20 − 3 × (2 + 4)','(5 + 3)² ÷ 4 − 6','
  $('.exs',el).onclick=()=>{ix=(ix+1)%EX.length;inp.value=EX[ix];load(EX[ix])};
  inp.value=EX[0];load(EX[0])}
 
+
+/* ---------- practice: significant figures and precision ---------- */
+const sfCount=()=>{let str;const ty=pick(['lead','mid','trail','trail','lead']);
+ if(ty==='lead'){const z=rnd(1,3),n=rnd(2,3);let ds=Array.from({length:n},()=>rnd(0,9));ds[0]=rnd(1,9);if(Math.random()<.4)ds.push(0);else if(ds[ds.length-1]===0)ds[ds.length-1]=rnd(1,9);str='0.'+'0'.repeat(z-1)+ds.join('')}
+ else if(ty==='mid'){str=pick([()=>`${rnd(1,9)}0${rnd(0,9)}${rnd(1,9)}`,()=>`${rnd(1,9)}00${rnd(1,9)}`,()=>`${rnd(1,9)}.0${rnd(1,9)}`,()=>`${rnd(1,9)}0.0${rnd(1,9)}`,()=>`${rnd(1,9)}0${rnd(1,9)}.${rnd(1,9)}`])()}
+ else str=pick([()=>`${rnd(1,9)}${rnd(0,9)}.0`,()=>`${rnd(1,9)}.${rnd(1,9)}0`,()=>`${rnd(1,9)}.${rnd(0,9)}00`,()=>`${rnd(1,9)}0.0`,()=>`0.${rnd(1,9)}${rnd(0,9)}0`])();
+ const digits=str.replace('.','').replace(/^0+/,''),n=str.includes('.')?digits.length:digits.replace(/0+$/,'').length;
+ return{topic:'Significant figures',q:`<p>How many <b>significant figures</b> does this number have?</p><div class="expr num">${str}</div>`,ph:'e.g. 3',check:numCheck(n,v=>v===n-1&&/0$/.test(str)?'Zeros at the end count when they are after the decimal point.':v>n&&str.startsWith('0')?'Zeros at the front are only placeholders.':''),
+  sol:`<p class="num">${markDigits(str,n)}</p><p><b>${n}</b> significant figures. Start at the first non-zero digit. Zeros between digits count; zeros at the end count if they are after the decimal point.</p>`}};
+const precision=()=>{
+ if(Math.random()<.5){const a=rnd(11,99),b=rnd(11,99);let A=a/10,B=b/10;if(A*B<10||A*B>=100)return precision();
+  const ex=(A*B).toFixed(2),ans=String(Math.round(A*B)),u=pick([['cm','cm²','A rectangle'],['m','m²','A garden']]);
+  const opts=[...new Set([ex,ans,(A*B).toFixed(1),String(Math.floor(A*B)===Math.round(A*B)?Math.round(A*B)+1:Math.floor(A*B))])].slice(0,4),sh=shuffle(opts);
+  return{topic:'Precision',q:`<p>${u[2]} measures <b>${A.toFixed(1)} ${u[0]}</b> by <b>${B.toFixed(1)} ${u[0]}</b> (2 significant figures). The calculator says the area is ${ex} ${u[1]}.</p><p>What is the most sensible answer?</p>`,
+   choices:sh.map(x=>`${x} ${u[1]}`),ans:sh.indexOf(ans),sol:`<p>The measurements have <b>2 significant figures</b>, so the answer should too: <b>${ans} ${u[1]}</b>. Writing ${ex} gives false precision: the extra digits were never measured.</p>`}}
+ const u=pick(['cm','m','kg','s']),v=rnd(11,99)/10,lo=v.toFixed(1),hi=(v+rnd(-4,4)/100).toFixed(2),items=shuffle([lo,hi]);
+ return{topic:'Precision',q:`<p>Which measurement is <b>more precise</b>?</p>`,choices:items.map(x=>`<span class="num">${x} ${u}</span>`),ans:items.indexOf(hi),
+  sol:`<p><b>${hi} ${u}</b> is measured to the nearest 0.01 ${u} (2 decimal places). ${lo} ${u} is only to the nearest 0.1 ${u}. More precise means a smaller unit of measurement.</p>`}};
+
+/* ---------- practice: multiplying and dividing fractions ---------- */
+const fq=(n,d)=>d===1?`<b>${n}</b>`:fr(n,d);
+const sfrac=(n,d)=>{const s=n<0!==d<0?'-':'',[a,b]=simp(Math.abs(n),Math.abs(d));return[s?-a:a,b]};
+const fxw=()=>{const d=rnd(2,12),a=proper(d),[x,y]=simp(a,d),w=rnd(2,9),[sn,sd]=simp(w*x,y);const left=Math.random()<.5;
+ return{topic:'Multiplying',q:`<div class="expr">${left?`<b>${w}</b> × ${fr(x,y)}`:`${fr(x,y)} × <b>${w}</b>`} = ?</div>`,ph:'e.g. 8/9',
+  check:fracCheck([sn,sd],f=>f[0]*y===x*f[1]?'Multiply only the numerator: the denominator stays the same.':''),
+  sol:`<div class="steps"><div>${w} × ${fr(x,y)} = ${fr(w*x,y)}</div>${sd!==y?`<div>= <b>${fq(sn,sd)}</b> <span class="small">(÷ ${y/sd})</span></div>`:''}</div><p class="small">Multiply the numerator by the whole number. The denominator stays.</p>`}};
+const crossPair=()=>{let a,b,c,d;do{b=rnd(2,12);d=rnd(2,12);a=rnd(1,b+3);c=rnd(1,d+3)}while(a===b||c===d||gcd(a,b)>1||gcd(c,d)>1||(gcd(a,d)<2&&gcd(c,b)<2&&Math.random()<.7));return[a,b,c,d]};
+const mulSol=(a,b,c,d)=>{const g1=gcd(a,d),g2=gcd(c,b),[sn,sd]=simp(a*c,b*d);
+ return g1>1||g2>1?`<div class="steps"><div>${fr(a,b)} × ${fr(c,d)}</div><div>= ${fr(a/g1,b/g2)} × ${fr(c/g2,d/g1)} <span class="small">(cross-simplify${g1>1?`: ${a} and ${d} ÷ ${g1}`:''}${g1>1&&g2>1?',':''}${g2>1?` ${c} and ${b} ÷ ${g2}`:''})</span></div><div>= <b>${fq(sn,sd)}</b></div></div>`
+  :`<div class="steps"><div>${fr(a,b)} × ${fr(c,d)} = ${fr(a*c,b*d)}</div>${sd!==b*d?`<div>= <b>${fq(sn,sd)}</b></div>`:''}</div><p class="small">Top × top, bottom × bottom.</p>`};
+const mulF=()=>{const[a,b,c,d]=crossPair(),[sn,sd]=simp(a*c,b*d);
+ return{topic:'Multiplying',q:`<div class="expr">${fr(a,b)} × ${fr(c,d)} = ?</div>`,ph:'e.g. 3/10',
+  check:fracCheck([sn,sd],f=>f[0]*b*c===a*d*f[1]?'No flipping when you multiply!':f[0]*(b+d)===(a+c)*f[1]?'Did you add? Multiply top × top and bottom × bottom.':''),sol:mulSol(a,b,c,d)}};
+const wdiv=()=>{const d=rnd(2,9),c=proper(d),[x,y]=simp(c,d),w=rnd(2,9),[sn,sd]=simp(w*y,x);
+ return{topic:'Dividing',q:`<div class="expr"><b>${w}</b> ÷ ${fr(x,y)} = ?</div>`,ph:'e.g. 12',
+  check:fracCheck([sn,sd],f=>f[0]*y===w*x*f[1]?'You multiplied without flipping. Keep, flip, multiply!':''),
+  sol:`<div class="steps"><div>${w} ÷ ${fr(x,y)}</div><div>= ${w} × ${fr(y,x)} <span class="small">(keep, flip, multiply)</span></div><div>= ${fr(w*y,x)}${sd!==x||sn!==w*y?` = <b>${fq(sn,sd)}</b>`:''}</div></div>${x===1?`<p class="small">How many ${fr(1,y)}s fit in ${w}? ${w} × ${y} = ${w*y}.</p>`:''}`}};
+const divF=()=>{const[a,b,c,d]=crossPair(),[sn,sd]=simp(a*d,b*c);
+ return{topic:'Dividing',q:`<div class="expr">${fr(a,b)} ÷ ${fr(c,d)} = ?</div>`,ph:'e.g. 9/8',
+  check:fracCheck([sn,sd],f=>f[0]*b*d===a*c*f[1]?'You multiplied without flipping. Keep, flip, multiply!':f[0]*a*d===b*c*f[1]?'Flip the second fraction, not the first.':''),
+  sol:`<p>Keep, flip, multiply: ${fr(a,b)} ÷ ${fr(c,d)} = ${fr(a,b)} × ${fr(d,c)}</p>`+mulSol(a,b,d,c)}};
+const mdMix=()=>{let a,b,c,d,e,f,o1,o2,r;do{[a,b,c,d]=crossPair();do{f=rnd(2,10);e=rnd(1,f+2)}while(e===f||gcd(e,f)>1);o1=pick(['×','÷']);o2=pick(['×','÷']);
+  const Rv=(x,y,o)=>o==='×'?[x[0]*y[0],x[1]*y[1]]:[x[0]*y[1],x[1]*y[0]];r=simp(...Rv(simp(...Rv([a,b],[c,d],o1)),[e,f],o2))}while(r[1]>30||r[0]>60);
+ const s1=simp(...(o1==='×'?[a*c,b*d]:[a*d,b*c]));
+ return{topic:'× and ÷ mixed',q:`<p>Work from left to right.</p><div class="expr">${fr(a,b)} ${o1} ${fr(c,d)} ${o2} ${fr(e,f)} = ?</div>`,ph:'e.g. 2/3',check:fracCheck(r),
+  sol:`<div class="steps"><div>${fr(a,b)} ${o1} ${fr(c,d)} = ${fq(...s1)}</div><div>${fq(...s1)} ${o2} ${fr(e,f)} = <b>${fq(...r)}</b></div></div><p class="small">÷: keep, flip, multiply. Cross-simplify when you can.</p>`}};
+const negF=()=>{const[a,b,c,d]=crossPair(),o=pick(['×','÷']),s1=pick([1,-1]),s2=pick([1,-1]),A=a*s1,C=c*s2;const[n,m]=o==='×'?[A*C,b*d]:[A*d,b*C],[sn,sd]=sfrac(n,m);
+ const sf=(x,y)=>x<0?`(${MINUS}${fr(-x,y)})`:fr(x,y);
+ return{topic:'Negative fractions',q:`<div class="expr">${s1<0?`${MINUS}${fr(a,b)}`:fr(a,b)} ${o} ${sf(C,d)} = ?</div>`,ph:'e.g. -3/5',
+  check:fracCheck([sn,sd],g=>g[0]*sd===-sn*g[1]?'Check your sign: same signs give +, different signs give −.':''),
+  sol:`<p>Signs: ${s1*s2>0?'same signs → <b>positive</b>':'different signs → <b>negative</b>'}. Work without the signs:</p>`+(o==='×'?mulSol(a,b,c,d):`<p>${fr(a,b)} ÷ ${fr(c,d)} = ${fr(a,b)} × ${fr(d,c)}</p>`+mulSol(a,b,d,c))+`<p>Answer: <b>${sn<0?MINUS:''}${fq(Math.abs(sn),sd)}</b></p>`}};
+
+/* ---------- practice: BIDMAS ---------- */
+function bidTree(L,frac){
+ const leaf=()=>{if(!frac||Math.random()<.5)return Q(rnd(1,frac?(L<2?6:10):12));const d=pick([2,3,4,5,6,8,10]);let n;do{n=rnd(1,d-1)}while(gcd(n,d)>1);return Q(n,d)};
+ const okQ=(v,a,b,o)=>v.n>0&&v.n<=(frac?60:100)&&v.d<=(frac?24:1)&&!(o==='÷'&&a.n===b.n&&a.d===b.d)&&!((o==='+'||o==='−')&&a.d>1&&b.d>1&&lcm(a.d,b.d)>24)&&!((o==='×'||o==='÷')&&b.n===1&&b.d===1)&&!(o==='×'&&a.n===1&&a.d===1);
+ const shape=k=>{if(!k)return xNum(1);const lk=rnd(0,k-1);return xOp(pick(['+','−','×','÷']),shape(lk),shape(k-1-lk))};
+ const fill=n=>{if(n.t==='num'){n.v=leaf();return n.v}
+  if(n.t==='pow'){if(n.c.t==='num')n.c.v=!frac||Math.random()<.5?Q(rnd(2,frac?5:9)):pick([Q(1,2),Q(2,3),Q(1,3),Q(3,4),Q(2,5),Q(3,2)]);else if(fill(n.c)===null)return null;
+   const v=qPow(n.c.t==='num'?n.c.v:xVal(n.c),n.e);return v.d<=36&&v.n<=100?v:null}
+  const a=fill(n.l);if(a===null)return null;const b=fill(n.r);if(b===null)return null;if(n.o==='÷'&&b.n===0)return null;const v=qOp(n.o,a,b);return okQ(v,a,b,n.o)?v:null};
+ for(let k=0;k<20000;k++){const ops=L===1?2:L===2?pick([2,3]):3;let t=shape(ops);
+  if(L===4){const spots=[];const go=(n,p,s)=>{if(n.t==='num'||(n.t==='op'&&n.l.t==='num'&&n.r.t==='num'&&Math.random()<.3))spots.push([n,p,s]);if(n.t==='op'){go(n.l,n,'l');go(n.r,n,'r')}};go(t,null,'');const[n,p,s]=pick(spots),pw=xPow(n,2);if(!p)t=pw;else p[s]=pw}
+  if(fill(t)===null)continue;xMarkPar(t);let par=false,mix=0,pw=false,fc=0,wc=0;
+  const go=n=>{if(n.t==='num'){n.v.d>1?fc++:wc++}else if(n.t==='op'){if(n.par)par=true;mix|=PREC[n.o];go(n.l);go(n.r)}else{pw=true;go(n.c)}};go(t);
+  if(frac&&(!fc||!wc))continue;if(L===1&&par)continue;if(L===2&&!par)continue;if(L>=3&&mix!==3)continue;if(L===4&&!pw)continue;if(xVal(t).d>12)continue;
+  if(L===1){const toks=[];const fl=n=>{if(n.t==='num')toks.push(n.v);else{fl(n.l);toks.push(n.o);fl(n.r)}};fl(t);let w=toks[0];for(let i=1;i<toks.length;i+=2)w=qOp(toks[i],w,toks[i+1]);const v=xVal(t);if(w.n===v.n&&w.d===v.d)continue}
+  return t}
+ return xMarkPar(xOp('+',xNum(frac?Q(1,2):Q(2)),xOp('×',xNum(3),xNum(frac?Q(1,4):Q(4)))))}
+const bidSteps=t0=>{const t=JSON.parse(JSON.stringify(t0)),tag=x=>x.b?'b':x.ty===3?'i':x.ty===2?'m':'a';let h='',first=true;
+ while(t.t!=='num'){const nx=xNext(t).ok[0],k=BXT[tag(nx)];h+=`<div class="bxl">${first?'':'<span class="bxeq">=</span>'}<span class="bxe">${xHtml(t,{hi:nx.n,hc:k[0]})}</span><span class="bxtag ${k[0]}">${k[1]}</span></div>`;first=false;xCollapse(nx.n)}
+ return h+`<div class="bxl"><span class="bxe">= <b>${xHtml(t)}</b></span><span class="bxtag tg-ans">Answer</span></div>`};
+const bidNaive=t=>{let ok=true;const toks=[];const fl=m=>{if(m.t==='num')toks.push(m.v);else if(m.t==='op'&&!m.par){fl(m.l);toks.push(m.o);fl(m.r)}else ok=false};
+ if(t.t!=='op'){return null}fl(t.l);toks.push(t.o);fl(t.r);if(!ok)return null;let w=toks[0];for(let i=1;i<toks.length;i+=2){if(toks[i]==='÷'&&toks[i+1].n===0)return null;w=qOp(toks[i],w,toks[i+1])}return w};
+const LTR='You worked from left to right. Remember: × and ÷ before + and −.';
+const bidQ=(frac,L)=>()=>{const t=bidTree(L||(frac?pick([1,2,2,3]):pick([1,2,3,4])),frac),v=xVal(t),nv=bidNaive(t);
+ return{topic:'BIDMAS',q:`<p>Work it out.${frac?' Give fractions in simplest form.':''}</p><div class="expr">${xHtml(t)}</div>`,ph:frac?'e.g. 7/4':'e.g. 12',
+  check:frac?fracCheck([v.n,v.d],f=>nv&&f[0]*nv.d===nv.n*f[1]?LTR:''):numCheck(v.n,n=>nv&&nv.d===1&&nv.n===n?LTR:''),
+  sol:bidSteps(t)}};
+
+/* ---------- practice folders ---------- */
+function folderPanel(foldEl,chipsEl,panelEl,folders){const keyF={};folders.forEach((f,i)=>Object.keys(f.items).forEach(k=>keyF[k]=i));
+ const go=k=>{const fi=keyF[k],f=folders[fi];
+  foldEl.innerHTML=folders.map((x,i)=>`<button type="button" class="pfold${i===fi?' on':''}" data-f="${i}"><span class="emo">${x.emo}</span><b>${x.label}</b></button>`).join('');
+  chipsEl.innerHTML=Object.entries(f.items).map(([kk,it])=>`<button type="button" class="chip${kk===k?' on':''}" data-k="${kk}">${it.label}</button>`).join('');
+  const it=f.items[k];it.fn?it.fn(panelEl):run(panelEl,it.gen)};
+ foldEl.onclick=e=>{const b=e.target.closest('.pfold');if(b){userActed=true;go(Object.keys(folders[+b.dataset.f].items)[0])}};
+ chipsEl.onclick=e=>{const c=e.target.closest('.chip');if(c){userActed=true;go(c.dataset.k)}};
+ go(Object.keys(folders[0].items)[0]);return{open:k=>{if(keyF[k]!==undefined)go(k)}}}
+
 /* ---------- wire up ---------- */
-chipPanel($('#pchips'),$('#ppanel'),{
- r1:{label:'Rounding: decimal places',gen:rounding},r2:{label:'Rounding: significant figures',gen:sigfig},hl:{label:'HCF and LCM',gen:hcflcm},
- eq:{label:'Equivalent fractions',gen:equiv},si:{label:'Simplifying',gen:simplify},cd:{label:'Lowest common denominator',gen:lcd},
- cp:{label:'Which is bigger?',gen:compare},or:{label:'Ordering',gen:order},as:{label:'Adding and subtracting',gen:addsub()}});
+const PRACTICE=folderPanel($('#pfolds'),$('#pchips'),$('#ppanel'),[
+ {emo:'✖️',label:'Fractions × and ÷',items:{fw:{label:'Fraction × whole number',gen:fxw},mu:{label:'Multiplying fractions',gen:mulF},wd:{label:'Whole number ÷ fraction',gen:wdiv},
+   dv:{label:'Dividing fractions',gen:divF},md:{label:'× and ÷ mixed',gen:mdMix},ng:{label:'Negative fractions',gen:negF}}},
+ {emo:'🧮',label:'BIDMAS',items:{bf:{label:'With fractions',gen:bidQ(true)},bw:{label:'Whole numbers (S1 revision)',gen:bidQ(false)}}},
+ {emo:'➕',label:'Fractions + and −',items:{as:{label:'Mixed practice',gen:addsub()},a1:{label:'Same denominator',gen:addsub(null,'same')},a2:{label:'Different denominators',gen:addsub(null,'other')}}},
+ {emo:'🧩',label:'Fraction basics',items:{eq:{label:'Equivalent fractions',gen:equiv},si:{label:'Simplifying',gen:simplify},cd:{label:'Lowest common denominator',gen:lcd},
+   cp:{label:'Which is bigger?',gen:compare},or:{label:'Ordering',gen:order},hl:{label:'HCF and LCM',gen:hcflcm}}},
+ {emo:'🎯',label:'Rounding',items:{r1:{label:'Decimal places',gen:rounding},r2:{label:'Significant figures',gen:sigfig},sc:{label:'Counting significant figures',gen:sfCount},pc:{label:'Precision',gen:precision}}}]);
 areaModel($('#area'));divModel($('#div'));bidmasStep($('#bid'));comparer($('#cmp'));wall($('#wall'));
-quiz($('#quiz'),()=>[rounding,rounding,sigfig,sigfig,simplify,lcd,compare,order,addsub('+'),addsub('+','other'),addsub('−','other')],
- '11 questions, one try each. <b>No calculator!</b>');
+quiz($('#quiz'),()=>[rounding,rounding,sigfig,sigfig,sfCount,precision,addsub('+','other'),addsub('−','other'),fxw,mulF,wdiv,divF,bidQ(true,1),bidQ(true,2),bidQ(true,3)],
+ '15 questions like the test: rounding, significant figures and precision, + − × ÷ with fractions, and BIDMAS. One try each, answers in simplest form (improper fractions are fine). <b>No calculator!</b>');
 tabs();
 </script><script>const GK={best(k,v){try{const o=+localStorage.getItem('g_'+k)||0;if(v!==undefined&&v>o){localStorage.setItem('g_'+k,v);return v}return Math.max(o,v||0)}catch(e){return v||0}}};
 function overlay(stage,html,btnText,onBtn){const o=document.createElement('div');o.className='ovl';o.innerHTML=html+(btnText?`<button type="button" class="btn">${btnText}</button>`:'');stage.appendChild(o);if(btnText)$('.btn',o).onclick=()=>{o.remove();onBtn()};return o}
@@ -1540,7 +1641,7 @@ const GAMES=gameHub($('#gpick'),$('#gpanel'),{
   ld:{topic:'Rounding',title:'Rounding Lander',emo:'🚀',desc:'Land on the right rounded number before the fuel runs out.',cls:'g-night',run:lander}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "games": ["bb", "fl", "rr", "cc", "cb", "fj"], "explore": [["ex-area", "×", "Multiplying: area model"], ["ex-div", "÷", "Dividing: how many fit?"], ["ex-bid", "B", "BIDMAS step by step"]], "check": {"name": "Summative test", "date": "S2A Wed 16 Dec · S2B Thu 17 Dec", "short": "16–17 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": "mu", "games": ["bb", "fl", "rr", "cc", "cb", "fj"], "explore": [["ex-area", "×", "Multiplying: area model"], ["ex-div", "÷", "Dividing: how many fit?"], ["ex-bid", "B", "BIDMAS step by step"]], "check": {"name": "Summative test", "date": "S2A Wed 16 Dec · S2B Thu 17 Dec", "short": "16–17 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
 const sheetRow=([,,t,id,ans,tag,kind])=>`<div class="sheet${kind==='test'?' testrow':''}"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
@@ -1577,7 +1678,7 @@ function openPop(html,small){const p=$('#pop'),c=$('.popcard',p);$('#popbody').i
 function closePop(){const p=$('#pop');if(p.hidden)return;p.hidden=true;document.body.classList.remove('noscroll');if(popFrom&&popFrom.focus)popFrom.focus()}
 function openBlock(i){const b=SITE.blocks[i],c=b.check;const list=weeksHtml(b.weeks);
   const ck=c?(c.done?`<div class="pcard chkc"><span class="pi">${ico(IC.tick)}</span><span><b>${c.name} · ${c.date}</b><small>Done</small></span></div>`
-    :`<a class="pcard chkc" href="#test"><span class="pi">${ico(IC.flag)}</span><span><b>${c.name} · ${c.date}</b><small>Test prep: coming soon</small></span></a>`):'';
+    :`<a class="pcard chkc" href="#test"><span class="pi">${ico(IC.flag)}</span><span><b>${c.name} · ${c.date}</b><small>Test prep: practise now</small></span></a>`):'';
   const pr=b.practice?`<a class="pcard prac" href="#practice" data-chip="${b.practice}"><span class="pi">${ico(IC.pen)}</span><span><b>Practise these topics</b><small>New questions every time</small></span></a>`:'';
   const ex=b.explore&&b.explore.length?`<h3>Explore</h3><div class="pminis">${b.explore.map(([id,ic,t])=>`<a class="pexp" href="#explore" data-exp="${id}"><span class="pxi">${ic}</span><b>${t}</b></a>`).join('')}</div>`:'';
   const gm=b.games&&b.games.length?`<h3>Games</h3><div class="pminis">${b.games.filter(k=>GAMES.games[k]).map(k=>{const g=GAMES.games[k];return`<a class="pgame ${g.cls}" href="#games" data-game="${k}"><span class="emo">${g.emo}</span><b>${g.title}</b></a>`}).join('')}</div>`:'';
@@ -1587,7 +1688,7 @@ function openCheck(i){const b=SITE.blocks[i],c=b.check;
 
 $('#mapin').addEventListener('click',e=>{const t=e.target.closest('.stop');if(!t||t.disabled)return;if(t.dataset.blk)openBlock(+t.dataset.blk);else if(t.dataset.chk)openCheck(+t.dataset.chk)});
 $('#pop').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePop();return}
-  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>{const c=$(`#pchips .chip[data-k="${chip}"]`);if(c)c.click()},0);
+  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>PRACTICE.open(chip),0);
     if(a.dataset.game)GAMES.later(a.dataset.game);if(a.dataset.exp)wantExp=a.dataset.exp}});
 let wantExp=null;addEventListener('hashchange',()=>{if(wantExp&&location.hash==='#explore'){const el=document.getElementById(wantExp);wantExp=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),30)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
