@@ -469,6 +469,7 @@ h3.gfold:first-child{margin-top:.4rem}
 .fl .blk{font:inherit;min-width:58px;height:62px;border:0;border-radius:12px;background:#fbbf24;color:#1f2937;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 0 #b45309;touch-action:manipulation;display:grid;place-items:center;padding:0 6px}
 .fl .blk.flp{background:#38bdf8;box-shadow:0 4px 0 #0369a1}
 .fl .blk.spin{animation:flipy .3s}
+.fl .blk.done{opacity:.55}
 .fl .pop.chg{color:#38bdf8}
 .fl .pop.bump{animation:bump .3s}
 @keyframes bump{50%{transform:scale(1.5)}}
@@ -1440,47 +1441,50 @@ function chocBar(root,key){
 }
 
 /* ================= FLIP FACTORY ================= */
-/* Pairs ride the belt into a machine that can only multiply. ÷ pair: flip the SECOND number. × pair: flip nothing. */
+/* Chains of numbers ride into a machine that can only multiply. Flip every number that comes right after ÷; never flip after ×, never flip the first.
+   L1 pairs, L2 pairs with whole numbers, L3 chains of 3, L4 chains of 4, L5–6 chains of 5. Each number is checked as it enters the machine. */
 function flipFactory(root,key){
-  const SPEED=[0,40,48,56,64,72,82],LVTXT={2:'Whole numbers too!',3:'Bigger fractions!',4:'Negative numbers: the sign stays!',5:'Faster!',6:'Top speed!'};
+  const SPEED=[0,40,46,44,44,46,56],LEN=[0,2,2,3,4,5,5],LVTXT={2:'Whole numbers too!',3:'Chains of 3!',4:'Chains of 4!',5:'Chains of 5!',6:'Top speed!'};
   root.innerHTML=`<div class="stage fl"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
-   <p class="flrule"><b>÷</b> flip the <b>second</b> number · <b>×</b> flip <b>nothing</b></p>
+   <p class="flrule">Flip the number <b>after ÷</b> · <b>×</b> flip nothing</p>
    <div class="belt"><div class="track"></div><div class="mach" aria-hidden="true"><span>⚙️</span><small>×</small></div></div>
    <div class="flmsg" aria-live="polite">Tap a number to flip it. Tap again to flip it back.</div></div>`;
   const stage=$('.stage',root),belt=$('.belt',root),track=$('.track',root),msg=$('.flmsg',root);
   let lives,score,level,good,items=[],run=false,stop=null,timers=[];
   const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
-  const flipQ=x=>{let n=x.d,d=x.n;if(d<0){n=-n;d=-d}return{n,d}};
-  const num=x=>(x.n<0?MINUS:'')+(x.d===1?`<b>${Math.abs(x.n)}</b>`:fr(Math.abs(x.n),x.d));
-  function make(){const L=level,op=Math.random()<.5?'×':'÷';
-    const pf=()=>{let d,n;do{d=pick(L<3?[2,3,4,5,6,8]:[2,3,4,5,6,7,8,9,10,12]);n=L<3?rnd(1,d-1):rnd(1,d+5)}while(n===d||gcd(n,d)>1);return{n,d}};
-    let A=pf(),B=pf();if(L>=2&&Math.random()<.35){const w={n:rnd(2,9),d:1};Math.random()<.5?A=w:B=w}
-    if(L>=4){if(Math.random()<.45)A={n:-A.n,d:A.d};if(Math.random()<.45)B={n:-B.n,d:B.d}}
-    return{A,B,op,fa:false,fb:false,x:0,done:false}}
-  function draw(it){const[ba,bb]=$$('.blk',it.el);ba.innerHTML=num(it.fa?flipQ(it.A):it.A);bb.innerHTML=num(it.fb?flipQ(it.B):it.B);ba.classList.toggle('flp',it.fa);bb.classList.toggle('flp',it.fb);const op=$('.pop',it.el),sign=it.op==='÷'&&it.fb?'×':it.op;if(op.textContent!==sign){op.textContent=sign;op.classList.toggle('chg',sign!==it.op);op.classList.remove('bump');void op.offsetWidth;op.classList.add('bump')}}
+  const flipQ=x=>({n:x.d,d:x.n});
+  const num=x=>x.d===1?`<b>${x.n}</b>`:fr(x.n,x.d);
+  function make(){const L=level,k=LEN[L];
+    const pf=()=>{if(L>=2&&Math.random()<.25)return{n:rnd(2,9),d:1};let d,n;do{d=pick(L<3?[2,3,4,5,6,8]:[2,3,4,5,6,7,8,9,10,12]);n=L<3?rnd(1,d-1):rnd(1,d+4)}while(n===d||gcd(n,d)>1);return{n,d}};
+    let ops;do{ops=Array.from({length:k-1},()=>Math.random()<.5?'×':'÷')}while(k>=3&&(!ops.includes('×')||!ops.includes('÷')));
+    return{N:Array.from({length:k},pf),O:ops,f:Array(k).fill(false),seen:Array(k).fill(false),bad:false,x:0}}
+  const need=(it,i)=>i>0&&it.O[i-1]==='÷';
+  function draw(it){const bs=$$('.blk',it.el),os=$$('.pop',it.el);
+    bs.forEach((b,i)=>{b.innerHTML=num(it.f[i]?flipQ(it.N[i]):it.N[i]);b.classList.toggle('flp',it.f[i])});
+    os.forEach((o,i)=>{const sign=it.O[i]==='÷'&&it.f[i+1]?'×':it.O[i];if(o.textContent!==sign){o.textContent=sign;o.classList.toggle('chg',sign!==it.O[i]);o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}})}
   function spawn(){const it=make(),el=document.createElement('div');el.className='pair';
-    el.innerHTML=`<button type="button" class="blk" data-s="a"></button><span class="pop">${it.op}</span><button type="button" class="blk" data-s="b"></button>`;
-    it.el=el;track.appendChild(el);draw(it);it.w=el.offsetWidth;it.x=-it.w;el.style.transform=`translateX(${it.x}px)`;items.push(it);
-    $$('.blk',el).forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(!run||it.done)return;const s=b.dataset.s;it['f'+s]=!it['f'+s];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');draw(it)})}
-  function judge(it){it.done=true;const A=num(it.A),B=num(it.B),Bf=num(flipQ(it.B));
-    const ok=it.op==='÷'?(it.fb&&!it.fa):(!it.fa&&!it.fb);it.el.classList.add(ok?'okp':'badp');
-    if(ok){good++;const p=5+5*level;score+=p;toast(stage,`+${p}`,'#4ade80');
-      msg.className='flmsg good';msg.innerHTML=it.op==='÷'?`✓ ${A} ÷ ${B} = ${A} × ${Bf}`:`✓ ${A} × ${B}: nothing to flip.`;
-      if(good%8===0&&level<6){level++;toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc')}}
-    else{lives--;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='flmsg bad';
-      msg.innerHTML=it.op==='×'?`✗ <b>×</b>: no flipping! ${A} × ${B} stays as it is.`
-        :it.fa?`✗ Keep the <b>first</b> number. Flip only the second: ${A} ÷ ${B} = ${A} × ${Bf}`
-        :`✗ <b>÷</b>: flip the second number! ${A} ÷ ${B} = ${A} × ${Bf}`}
-    hud();if(lives<=0){run=false;later(end,900,timers)}}
+    el.innerHTML=it.N.map((_,i)=>(i?`<span class="pop">${it.O[i-1]}</span>`:'')+`<button type="button" class="blk" data-i="${i}"></button>`).join('');
+    it.el=el;track.appendChild(el);draw(it);it.w=el.offsetWidth;it.x=-it.w;it.pos=$$('.blk',el).map(b=>b.offsetLeft+b.offsetWidth);el.style.transform=`translateX(${it.x}px)`;items.push(it);
+    $$('.blk',el).forEach(b=>b.onpointerdown=e=>{e.preventDefault();const i=+b.dataset.i;if(!run||it.seen[i])return;it.f[i]=!it.f[i];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');draw(it)})}
+  const line=it=>it.N.map((x,i)=>(i?` ${it.O[i-1]} `:'')+num(x)).join('')+' = '+it.N.map((x,i)=>(i?' × ':'')+num(need(it,i)?flipQ(x):x)).join('');
+  function check(it,i){it.seen[i]=true;$$('.blk',it.el)[i].classList.add('done');if(it.bad)return;
+    if(it.f[i]!==need(it,i)){it.bad=true;lives--;it.el.classList.add('badp');stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);
+      const why=i===0?'Keep the <b>first</b> number as it is!':it.O[i-1]==='×'?'After <b>×</b>: no flipping!':'After <b>÷</b>: flip the number!';
+      msg.className='flmsg bad';msg.innerHTML=`✗ ${why}<br>${line(it)}`;hud();if(lives<=0){run=false;later(end,1100,timers)}return}
+    if(i===it.N.length-1){good++;const p=(5+5*level)*(it.N.length-1);score+=p;toast(stage,`+${p}`,'#4ade80');it.el.classList.add('okp');
+      msg.className='flmsg good';msg.innerHTML=it.O.includes('÷')?`✓ ${line(it)}`:`✓ Only ×: nothing to flip.`;
+      if(good%6===0&&level<6){level++;toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc')}hud()}}
   function tick(dt){if(!run)return;const W=belt.clientWidth,MX=W-58,v=SPEED[level]*Math.max(1,W/400);
-    const last=items[items.length-1];if(!last||last.x>22)spawn();
-    for(const it of items){it.x+=v*dt;it.el.style.transform=`translateX(${it.x}px)`;if(!it.done&&it.x+it.w>MX+8)judge(it);if(it.x>W+4){it.el.remove();it.gone=true}}
+    const last=items[items.length-1];if(!last||last.x>26)spawn();
+    for(const it of items){it.x+=v*dt;it.el.style.transform=`translateX(${it.x}px)`;
+      it.pos.forEach((p,i)=>{if(!it.seen[i]&&it.x+p>MX+6&&run)check(it,i)});
+      if(it.x>W+4){it.el.remove();it.gone=true}}
     items=items.filter(it=>!it.gone)}
   function clear(){items.forEach(it=>it.el.remove());items=[]}
   function start(){clear();lives=3;score=0;level=1;good=0;run=true;hud();msg.className='flmsg';msg.innerHTML='Tap a number to flip it. Tap again to flip it back.';stop&&stop();stop=loop(tick)}
-  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">🏭</div><h2>Factory closed!</h2><p>You sent <b>${good}</b> pairs through. Score <b>${score}</b> · Best ${b}</p><p class="small">÷ → keep, flip, multiply. × → just multiply.</p>`,'Play again',start)}
+  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">🏭</div><h2>Factory closed!</h2><p>You sent <b>${good}</b> chains through. Score <b>${score}</b> · Best ${b}</p><p class="small">÷ → flip the next number and multiply. × → just multiply.</p>`,'Play again',start)}
   lives=3;score=0;level=1;good=0;hud();
-  overlay(stage,`<div class="emo">🏭</div><h2>Flip Factory</h2><p>Number pairs ride to a machine that can only <b>multiply</b>.</p><ul><li><b>÷</b> pair: flip the <b>second</b> number (keep, flip, multiply).</li><li><b>×</b> pair: don't flip anything!</li></ul><p>Tap a number to flip it before it reaches the machine.</p>`,'Start the belt',start);
+  overlay(stage,`<div class="emo">🏭</div><h2>Flip Factory</h2><p>Numbers ride into a machine that can only <b>multiply</b>.</p><ul><li>After <b>÷</b>: flip the number (keep, flip, multiply).</li><li>After <b>×</b>: don't flip!</li><li>Never flip the first number.</li></ul><p>Tap a number to flip it before it reaches the machine. Later the chains get longer!</p>`,'Start the belt',start);
   return()=>{run=false;stop&&stop();timers.forEach(clearTimeout);clear()};
 }
 
@@ -1676,7 +1680,7 @@ function bombGame(root,key){
 
 const GAMES=gameHub($('#gpick'),$('#gpanel'),{
   bb:{topic:'BIDMAS',title:'Defuse the Bomb',emo:'💣',desc:'Do the operations in the right order before the fuse burns out.',cls:'g-night',run:bombGame},
-  fl:{topic:'Multiplying and dividing fractions',title:'Flip Factory',emo:'🏭',desc:'÷ flip the second number. × flip nothing!',cls:'g-blue',run:flipFactory},
+  fl:{topic:'Multiplying and dividing fractions',title:'Flip Factory',emo:'🏭',desc:'Flip the number after ÷. Chains get longer!',cls:'g-blue',run:flipFactory},
   rr:{topic:'Multiplying and dividing fractions',title:'Recipe Rescue',emo:'🎂',desc:'“Of” means ×: change the recipe for every customer.',cls:'g-purple',run:recipeRescue},
   cc:{topic:'Multiplying and dividing fractions',title:'Cancel Crush',emo:'💥',desc:'Cross-simplify fast, then multiply.',cls:'g-red',run:cancelCrush},
   cb:{topic:'Multiplying and dividing fractions',title:'Chocolate Bar Share',emo:'🍫',desc:'Share a bar: how much of the whole does your friend get?',cls:'g-orange',run:chocBar},
