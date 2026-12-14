@@ -531,7 +531,7 @@ h3.gfold:first-child{margin-top:.4rem}
 .bb .xdone{background:rgba(250,204,21,.18)}
 .bb .xb{color:#93c5fd}
 .bb .bbin{display:flex;justify-content:center;align-items:center;gap:8px;font-size:1.4rem;font-weight:700;margin:4px 0}
-.bb .bbin input{font:inherit;width:96px;padding:6px 10px;border-radius:10px;border:2px solid #facc15;background:#0b1220;color:#fff;text-align:center}
+.bb .bbin input{font:inherit;width:120px;padding:6px 10px;border-radius:10px;border:2px solid #facc15;background:#0b1220;color:#fff;text-align:center}
 .bb .bbin .btn{background:#facc15;color:#1f2937}
 .bb .bbmsg{text-align:center;padding:8px 14px 16px;min-height:2.6em;font-size:1.05rem}
 .bb .bbmsg.bad{color:#fca5a5}.bb .bbmsg.good{color:#86efac}.bb .bbmsg.warn{color:#fde68a}
@@ -1467,47 +1467,50 @@ function bombGame(root,key){
    <div class="bbtop"><span class="bomb">💣</span><div class="fuse"><i></i></div><span class="clock">0</span></div>
    <div class="bbleg"><span class="tg-b">B</span><span class="tg-i">I</span><span class="tg-m">DM</span><span class="tg-a">AS</span></div>
    <div class="bbhist"></div><div class="bbx"></div>
-   <form class="bbin" hidden><span class="bbq"></span><span>=</span><input inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn">✓</button></form>
+   <form class="bbin" hidden><span class="bbq"></span><span>=</span><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 3/4" aria-label="Answer"><button class="btn">✓</button></form>
    <div class="bbmsg" aria-live="polite"></div></div>`;
   const stage=$('.stage',root),xEl=$('.bbx',root),hist=$('.bbhist',root),form=$('.bbin',root),inp=$('input',form),msg=$('.bbmsg',root);
   let lives,score,level,defused,tree,sel,lines,t,T,busy,run=false,stop=null,timers=[];
   const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
-  function gen(L){const MAXV=L<3?60:100;
+  function gen(L){
+    /* whole numbers and fractions; every step stays friendly: no negatives, small denominators */
+    const leaf=()=>{if(Math.random()<.5)return Q(rnd(1,L<2?6:10));const d=pick([2,3,4,5,6,8,10]);let n;do{n=rnd(1,d-1)}while(gcd(n,d)>1);return Q(n,d)};
+    const okQ=(v,a,b,o)=>v.n>0&&!(o==='÷'&&a.n===b.n&&a.d===b.d)&&v.d<=24&&v.n<=60&&!((o==='+'||o==='−')&&a.d>1&&b.d>1&&lcm(a.d,b.d)>24)&&!(o==='÷'&&b.n===0)&&!((o==='×'||o==='÷')&&b.n===1&&b.d===1)&&!(o==='×'&&a.n===1&&a.d===1);
     const shape=k=>{if(!k)return xNum(1);const lk=rnd(0,k-1);return xOp(pick(['+','−','×','÷']),shape(lk),shape(k-1-lk))};
-    const fill=n=>{if(n.t==='num'){n.v=Q(rnd(1,L<2?10:12));return n.v.n}
-      if(n.t==='pow'){if(n.c.t==='num'){n.c.v=Q(rnd(2,L<4?5:9));return n.c.v.n**n.e}const v=fill(n.c);return v===null||v<2||v>10?null:v**n.e}
-      const a=fill(n.l);if(a===null)return null;let b;
-      if(n.r.t==='num'){if(n.o==='÷'){const ds=[];for(let x=2;x<=12;x++)if(a%x===0)ds.push(x);if(!ds.length)return null;b=pick(ds)}
-        else if(n.o==='×'){const hi=Math.min(12,Math.floor(MAXV/Math.max(a,1)));if(hi<2)return null;b=rnd(2,hi)}
-        else if(n.o==='−'){if(a<2)return null;b=rnd(1,Math.min(a-1,20))}else b=rnd(1,20);n.r.v=Q(b)}
-      else{b=fill(n.r);if(b===null)return null;if(n.o==='÷'&&(b<2||a%b))return null;if(n.o==='−'&&a<b)return null;if(n.o==='×'&&b<2)return null}
-      const v=n.o==='+'?a+b:n.o==='−'?a-b:n.o==='×'?a*b:a/b;return v>MAXV?null:v};
-    for(let k=0;k<4000;k++){const ops=L===1?2:L===2?pick([2,3]):L===3?3:pick([2,3]);let t=shape(ops);
+    const fill=n=>{if(n.t==='num'){n.v=leaf();return n.v}
+      if(n.t==='pow'){if(n.c.t==='num'){n.c.v=Math.random()<.5?Q(rnd(2,5)):pick([Q(1,2),Q(2,3),Q(1,3),Q(3,4),Q(1,4),Q(2,5),Q(3,2)])}else if(fill(n.c)===null)return null;
+        const v=qPow(n.c.v||xVal(n.c),n.e);return v.d<=36&&v.n<=100?v:null}
+      const a=fill(n.l);if(a===null)return null;const b=fill(n.r);if(b===null)return null;
+      if(b.n===0&&n.o==='÷')return null;const v=qOp(n.o,a,b);return okQ(v,a,b,n.o)?v:null};
+    for(let k=0;k<20000;k++){const ops=L===1?2:L===2?pick([2,3]):L===3?3:pick([2,3]);let t=shape(ops);
       if(L===4){const spots=[];const go=(n,p,s)=>{if(n.t==='num'||(n.t==='op'&&n.l.t==='num'&&n.r.t==='num'&&Math.random()<.3))spots.push([n,p,s]);if(n.t==='op'){go(n.l,n,'l');go(n.r,n,'r')}};go(t,null,'');
         const[n,p,s]=pick(spots),pw=xPow(n,2);if(!p)t=pw;else p[s]=pw}
-      if(fill(t)===null)continue;xMarkPar(t);let par=false,mix=0,pw=false;
-      const go=n=>{if(n.t==='op'){if(n.par)par=true;mix|=PREC[n.o];go(n.l);go(n.r)}else if(n.t==='pow'){pw=true;go(n.c)}};go(t);
-      if(L===1&&par)continue;if(L===2&&!par)continue;if(L>=3&&mix!==3)continue;if(L===4&&!pw)continue;
-      if(L===1){/* make sure the order matters */let toks=[];const fl=n=>{if(n.t==='num')toks.push(n.v.n);else{fl(n.l);toks.push(n.o);fl(n.r)}};fl(t);
-        let v=toks[0];for(let i=1;i<toks.length;i+=2){const o=toks[i],b=toks[i+1];v=o==='+'?v+b:o==='−'?v-b:o==='×'?v*b:v/b}if(v===xVal(t).n)continue}
+      if(fill(t)===null)continue;xMarkPar(t);let par=false,mix=0,pw=false,fr_=0,wh=0;
+      const go=n=>{if(n.t==='num'){n.v.d>1?fr_++:wh++}else if(n.t==='op'){if(n.par)par=true;mix|=PREC[n.o];go(n.l);go(n.r)}else{pw=true;go(n.c)}};go(t);
+      if(!fr_||!wh)continue;if(L===1&&par)continue;if(L===2&&!par)continue;if(L>=3&&mix!==3)continue;if(L===4&&!pw)continue;
+      const v=xVal(t);if(v.d>12)continue;
+      if(L===1){let toks=[];const fl=n=>{if(n.t==='num')toks.push(n.v);else{fl(n.l);toks.push(n.o);fl(n.r)}};fl(t);
+        let w=toks[0];for(let i=1;i<toks.length;i+=2){if(toks[i]==='÷'&&toks[i+1].n===0){w=null;break}w=qOp(toks[i],w,toks[i+1])}if(w&&w.n===v.n&&w.d===v.d)continue}
       return t}
-    return xMarkPar(xOp('+',xNum(2),xOp('×',xNum(3),xNum(4))))}
+    return xMarkPar(xOp('+',xNum(Q(1,2)),xOp('×',xNum(3),xNum(Q(1,4)))))}
   const count=n=>n.t==='num'?0:n.t==='pow'?1+count(n.c):1+count(n.l)+count(n.r);
-  function newBomb(){busy=false;sel=null;lines=[];tree=gen(level);T=count(tree)*[0,10,9,8,8][level]+4;t=T;$('.bomb',root).textContent='💣';
+  function newBomb(){busy=false;sel=null;lines=[];tree=gen(level);T=count(tree)*[0,15,14,13,13][level]+5;t=T;$('.bomb',root).textContent='💣';
     msg.className='bbmsg';msg.innerHTML='Tap the operation you do <b>first</b>.';render()}
   function render(){hist.innerHTML=lines.slice(-3).map(l=>`<div>${l}</div>`).join('');
     xEl.innerHTML=xHtml(tree,{tap:!sel&&!busy,hi:sel,hc:'xsel'});form.hidden=!sel;
-    if(sel){const n=sel;$('.bbq',form).innerHTML=n.t==='pow'?`${n.c.v.n}<sup>${n.e}</sup>`:`${qHtml(n.l.v)} ${n.o} ${qHtml(n.r.v)}`;inp.value='';inp.focus({preventScroll:true})}
+    if(sel){const n=sel;const qb=v=>v.d>1?`(${qHtml(v)})`:qHtml(v);$('.bbq',form).innerHTML=n.t==='pow'?`${qb(n.c.v)}<sup>${n.e}</sup>`:`${qHtml(n.l.v)} ${n.o} ${qHtml(n.r.v)}`;inp.value='';inp.focus({preventScroll:true})}
     $$('.xo',xEl).forEach(b=>b.onclick=()=>tapOp(xFind(tree,+b.dataset.id),b))}
   function penalty(s){t-=s;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers)}
   function tapOp(n,btn){if(busy||!run||sel)return;
     if(xNext(tree).ok.some(x=>x.n===n)){sel=n;msg.className='bbmsg';msg.innerHTML='Now type the answer.';render();return}
     btn.classList.add('nope');penalty(3);msg.className='bbmsg bad';msg.innerHTML=`✗ ${xWhy(tree,n)} <span class="small">(−3 s)</span>`}
-  form.onsubmit=e=>{e.preventDefault();if(busy||!run||!sel)return;const v=parseNum(inp.value);if(v===null){msg.className='bbmsg warn';msg.innerHTML='Type a whole number.';return}
-    const right=xVal(sel).n;if(v!==right){penalty(3);inp.value='';msg.className='bbmsg bad';msg.innerHTML=`✗ Check it again. <span class="small">(−3 s)</span>`;return}
+  form.onsubmit=e=>{e.preventDefault();if(busy||!run||!sel)return;const raw=inp.value.trim().replace(/[−–]/g,'-'),mm=raw.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/),f=mm&&+mm[3]?[+mm[1]*+mm[3]+ +mm[2],+mm[3]]:parseFrac(raw);
+    if(!f){msg.className='bbmsg warn';msg.innerHTML='Type a number or a fraction like 3/4.';return}
+    const R=xVal(sel),same=f[0]*R.d===R.n*f[1];if(same&&!mm&&gcd(f[0],f[1])!==1){msg.className='bbmsg warn';msg.innerHTML='Right value! Now simplify it.';return}
+    if(!same){penalty(3);inp.value='';msg.className='bbmsg bad';msg.innerHTML=`✗ Check it again. <span class="small">(−3 s)</span>`;return}
     lines.push(xHtml(tree,{hi:sel,hc:'xdone'}));xCollapse(sel);sel=null;score+=5*level;hud();
     if(tree.t==='num'){busy=true;defused++;const bonus=Math.ceil(t);score+=bonus;hud();$('.bomb',root).textContent='✅';toast(stage,`Defused! +${bonus}`,'#4ade80');
-      msg.className='bbmsg good';msg.innerHTML=`✓ The answer is <b>${tree.v.n}</b>.`;render();
+      msg.className='bbmsg good';msg.innerHTML=`✓ The answer is <b>${qHtml(tree.v)}</b>.`;render();
       if(defused%4===0&&level<4){level++;later(()=>toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc'),900,timers)}later(newBomb,1800,timers);return}
     msg.className='bbmsg';msg.innerHTML='✓ What next?';render()};
   function boom(){busy=true;sel=null;lives--;hud();$('.bomb',root).textContent='💥';stage.classList.add('boom');later(()=>stage.classList.remove('boom'),600,timers);
@@ -1519,8 +1522,8 @@ function bombGame(root,key){
   function tick(dt){if(!run||busy)return;t-=dt;const f=Math.max(0,t/T);$('.fuse i',root).style.width=f*100+'%';$('.fuse i',root).style.background=f<.3?'#ef4444':'#f59e0b';$('.clock',root).textContent=Math.max(0,Math.ceil(t));if(t<=0)boom()}
   function start(){lives=3;score=0;level=1;defused=0;run=true;hud();newBomb();stop&&stop();stop=loop(tick)}
   function end(){run=false;stop&&stop();form.hidden=true;const b=GK.best(key,score);overlay(stage,`<div class="emo">💣</div><h2>Game over</h2><p>You defused <b>${defused}</b> bombs. Score <b>${score}</b> · Best ${b}</p><p class="small">Brackets → powers → × and ÷ → + and −. Same level: left to right.</p>`,'Play again',start)}
-  lives=3;score=0;level=1;hud();tree=xMarkPar(xOp('+',xNum(2),xOp('×',xNum(3),xNum(4))));sel=null;busy=true;lines=[];render();
-  overlay(stage,`<div class="emo">💣</div><h2>Defuse the Bomb</h2><p>Tap the operation you do <b>first</b>, then type its answer. Keep going until one number is left.</p><p>Wrong order or wrong answer: the fuse burns faster!</p><p class="small">B · I · DM · AS</p>`,'Start',start);
+  lives=3;score=0;level=1;hud();tree=xMarkPar(xOp('+',xNum(Q(1,2)),xOp('×',xNum(3),xNum(Q(1,4)))));sel=null;busy=true;lines=[];render();
+  overlay(stage,`<div class="emo">💣</div><h2>Defuse the Bomb</h2><p>Tap the operation you do <b>first</b>, then type its answer. Keep going until one number is left.</p><p>Whole numbers and fractions! Type fractions like 3/4, in simplest form.</p><p>Wrong order or wrong answer: the fuse burns faster!</p><p class="small">B · I · DM · AS</p>`,'Start',start);
   return()=>{run=false;stop&&stop();timers.forEach(clearTimeout)};
 }
 
