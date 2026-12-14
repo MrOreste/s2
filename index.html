@@ -515,6 +515,12 @@ h3.gfold:first-child{margin-top:.4rem}
 .cc .cn s,.cc .cn s *{text-decoration-color:currentColor}
 .cc .cn.sel{border-color:#facc15;background:rgba(250,204,21,.25)}
 .cc .ccgo{text-align:center}
+.cc .ccpick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:52px;padding:0 10px 8px;color:#e9d5ff}
+.cc .ccpick button{font:inherit;font-size:1.3rem;font-weight:800;min-width:50px;height:46px;border-radius:12px;border:0;background:#facc15;color:#1f2937;cursor:pointer;box-shadow:0 3px 0 #a16207}
+.cc .ccans{display:flex;justify-content:center;align-items:center;gap:8px;font-size:1.5rem;font-weight:800}
+.cc .ccans input{font:inherit;font-size:1.3rem;width:120px;padding:6px 10px;border-radius:10px;border:2px solid #facc15;background:#1e1b4b;color:#fff;text-align:center}
+.cc .ccans .btn{background:#facc15;color:#1f2937}
+
 .cc .ccm{background:#facc15;color:#1f2937;box-shadow:0 4px 0 #a16207;font-size:1.1rem;padding:10px 26px}
 .cc .ccmsg{text-align:center;padding:10px 14px 16px;min-height:2.6em;font-size:1.1rem}
 .cc .ccmsg.bad{color:#fecaca}.cc .ccmsg.good{color:#bbf7d0}
@@ -1560,52 +1566,77 @@ function recipeRescue(root,key){
 }
 
 /* ================= CANCEL CRUSH ================= */
-/* Cross-simplifying: tap a top number and a bottom number that share a factor. Press Multiply only when nothing is left to cancel. */
+/* Cross-simplifying. Tap a top and a bottom number, then choose what to divide both by (any common factor works, a wrong one costs time).
+   Press Multiply only when nothing is left to cancel, then type the answer.
+   L1 2 fractions ≤24 · L2 2 fractions ≤48 · L3 3 numbers ≤36 · L4 3 fractions ≤48 · L5 4 fractions ≤40. */
 function cancelCrush(root,key){
-  const COLS=['#e11d48','#2563eb','#16a34a','#9333ea','#ea580c','#0891b2'],LVTXT={2:'Two pairs to find!',3:'Whole numbers and bigger numbers!',4:'Three fractions!',5:'Master level!'};
+  const COLS=['#e11d48','#2563eb','#16a34a','#9333ea','#ea580c','#0891b2','#ca8a04'],LVTXT={2:'Bigger numbers!',3:'Three numbers!',4:'Three fractions, bigger numbers!',5:'Four fractions!'};
+  const SET=[null,{nf:2,max:24,p:2},{nf:2,max:48,p:2},{nf:3,max:36,p:3},{nf:3,max:48,p:3},{nf:4,max:40,p:4}];
   root.innerHTML=`<div class="stage cc"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div><div class="tbar"><i></i></div>
-   <p class="ccq">Tap a <b>top</b> and a <b>bottom</b> number that share a factor.</p><div class="ccb"></div>
-   <div class="ccgo"><button type="button" class="btn ccm">Multiply ✓</button></div><div class="ccmsg" aria-live="polite"></div></div>`;
-  const stage=$('.stage',root),board=$('.ccb',root),msg=$('.ccmsg',root),mb=$('.ccm',root);
-  let lives,score,level,solved,cells,sel,pairs,t,T,busy,run=false,stop=null,timers=[],tries;
+   <div class="ccb"></div><div class="ccpick"></div>
+   <div class="ccgo"><button type="button" class="btn ccm">Multiply ✓</button><form class="ccans" hidden><span>=</span><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 5/6" aria-label="Answer"><button class="btn">✓</button></form></div>
+   <div class="ccmsg" aria-live="polite"></div></div>`;
+  const stage=$('.stage',root),board=$('.ccb',root),pickEl=$('.ccpick',root),msg=$('.ccmsg',root),mb=$('.ccm',root),form=$('.ccans',root),inp=$('input',form);
+  let lives,score,level,solved,cells,sel,pend,pairs,t,T,busy,phase,run=false,stop=null,timers=[];
   const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
   const crossPairs=fs=>{let p=0;fs.forEach(([a],i)=>fs.forEach(([,b],j)=>{if(i!==j&&gcd(a,b)>1)p++}));return p};
-  function gen(){const L=level,nf=L>=4&&(L===4||Math.random()<.6)?3:2,MAX=[0,12,20,30,20,36][L];
-    for(let k=0;k<5000;k++){const fs=[];for(let i=0;i<nf;i++){if(L>=3&&i===0&&Math.random()<.3){fs.push([rnd(2,Math.min(MAX,24)),1]);continue}
-        const d=rnd(2,MAX),n=rnd(1,L<3?d-1:MAX);if(n===d||gcd(n,d)>1){fs.push(null);break}fs.push([n,d])}
-      if(fs.includes(null))continue;const p=crossPairs(fs);
-      if(L===1?p===1:L===2?p===2:L===5?p>=3:p>=2)return fs}
-    return[[4,9],[3,8]]}
-  function newQ(){busy=false;sel=null;pairs=0;tries=0;msg.innerHTML='';const fs=gen();
-    cells=[];fs.forEach(([n,d],i)=>{cells.push({f:i,pos:'t',v:n,old:[]});cells.push({f:i,pos:'b',v:d,old:[],whole:d===1})});
-    const P=crossPairs(fs);T=Math.max(10,(8+7*P)*(1-.07*(level-1)));t=T;mb.disabled=false;draw()}
+  function gen(){const S=SET[level];
+    for(let k=0;k<80000;k++){const fs=[];let okf=true;
+      for(let i=0;i<S.nf;i++){if(level===3&&i===0&&Math.random()<.5){fs.push([rnd(6,S.max),1]);continue}
+        const d=rnd(3,S.max),n=rnd(2,S.max);if(n===d||gcd(n,d)>1){okf=false;break}fs.push([n,d])}
+      if(!okf)continue;const p=crossPairs(fs);if(p<S.p)continue;
+      if(fs.some(([a],i)=>fs.some(([,b],j)=>i!==j&&(a===b||a%b===0||b%a===0))))continue;
+      /* not too easy: at least one shared factor bigger than 2, and numbers not all small */
+      let big=false;fs.forEach(([a],i)=>fs.forEach(([,b],j)=>{if(i!==j&&gcd(a,b)>2)big=true}));if(!big)continue;
+      if(fs.filter(([n,d])=>n>12||d>12).length<Math.min(2,S.nf))continue;
+      return fs}
+    return[[14,15],[25,21]]}
+  function newQ(){busy=false;sel=null;pend=null;pairs=0;phase='cancel';msg.innerHTML='';pickEl.innerHTML='';form.hidden=true;mb.hidden=false;mb.disabled=false;
+    const fs=gen();cells=[];fs.forEach(([n,d],i)=>{cells.push({f:i,pos:'t',v:n,old:[]});cells.push({f:i,pos:'b',v:d,old:[],whole:d===1})});
+    T=Math.max(12,(10+7*crossPairs(fs))*(1-.05*(level-1)));t=T;draw()}
   function draw(){const nf=cells.length/2;let h='';
     for(let i=0;i<nf;i++){const top=cells[2*i],bot=cells[2*i+1];
-      const cell=(c,k)=>`<button type="button" class="cn ${c.pos}${sel===c?' sel':''}" data-k="${k}">${c.pos==='t'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}<span class="cur">${c.v}</span>${c.pos==='b'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}</button>`;
+      const cell=(c,k)=>`<button type="button" class="cn ${c.pos}${sel===c||(pend&&pend.includes(c))?' sel':''}" data-k="${k}">${c.pos==='t'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}<span class="cur">${c.v}</span>${c.pos==='b'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}</button>`;
       h+=(i?'<span class="ccx">×</span>':'')+(bot.whole?`<span class="ccf whole">${cell(top,2*i)}</span>`:`<span class="ccf">${cell(top,2*i)}<i></i>${cell(bot,2*i+1)}</span>`)}
     board.innerHTML=h;$$('.cn',board).forEach(b=>b.onpointerdown=e=>{e.preventDefault();tap(cells[+b.dataset.k])})}
-  function tap(c){if(busy||!run)return;
+  function penalty(s,text){t-=s;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=text+` <span class="small">(−${s} s)</span>`}
+  function tap(c){if(busy||!run||phase!=='cancel')return;
+    if(pend){pend=null;pickEl.innerHTML=''}
     if(!sel||sel===c||sel.pos===c.pos){sel=sel===c?null:c;draw();return}
-    const top=sel.pos==='t'?sel:c,bot=sel.pos==='b'?sel:c,g=gcd(top.v,bot.v);sel=null;
-    if(g>1){const col=COLS[pairs++%COLS.length];top.old.push([top.v,col]);bot.old.push([bot.v,col]);top.v/=g;bot.v/=g;const p=5*level;score+=p;toast(stage,`÷ ${g}  +${p}`,col);msg.className='ccmsg';msg.innerHTML=''}
-    else{t-=2;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=`${top.v} and ${bot.v} don't share a factor.`}
-    hud();draw()}
-  function left(){const tops=cells.filter(c=>c.pos==='t'),bots=cells.filter(c=>c.pos==='b');for(const a of tops)for(const b of bots)if(gcd(a.v,b.v)>1)return[a.v,b.v];return null}
-  mb.onclick=()=>{if(busy||!run)return;const l=left();
-    if(l){t-=3;tries++;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=tries>1?`Not yet! ${l[0]} and ${l[1]} share a factor.`:'Not yet! There is still a pair to cancel.';return}
-    busy=true;mb.disabled=true;const T_=cells.filter(c=>c.pos==='t').reduce((m,c)=>m*c.v,1),B_=cells.filter(c=>c.pos==='b').reduce((m,c)=>m*c.v,1);
-    const p=10*level+Math.ceil(t);score+=p;solved++;toast(stage,`Crushed! +${p}`,'#facc15');
-    msg.className='ccmsg good';msg.innerHTML=`= ${B_===1?`<b>${T_}</b>`:fr(T_,B_)} <span class="small">(small numbers: no simplifying at the end!)</span>`;
-    if(solved%5===0&&level<5){level++;later(()=>toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc'),800,timers)}
-    hud();later(newQ,1700,timers)};
+    const top=sel.pos==='t'?sel:c,bot=sel.pos==='b'?sel:c;sel=null;
+    if(top.v===1||bot.v===1){draw();return penalty(2,'1 cannot be simplified.')}
+    pend=[top,bot];draw();
+    /* choose the factor: real common factors plus look-alikes */
+    const g=gcd(top.v,bot.v),opts=new Set();for(let f=2;f<=g;f++)if(g%f===0)opts.add(f);
+    const fake=[2,3,4,5,6,7,8,9,10,11,12].filter(f=>!(top.v%f===0&&bot.v%f===0)&&(top.v%f===0||bot.v%f===0));
+    shuffle(fake).forEach(f=>{if(opts.size<4)opts.add(f)});[2,3,5,7].forEach(f=>{if(opts.size<4&&!opts.has(f))opts.add(f)});
+    const list=[...opts].sort((a,b)=>a-b);
+    pickEl.innerHTML=`<span>Divide ${top.v} and ${bot.v} by</span>`+list.map(f=>`<button type="button" data-f="${f}">${f}</button>`).join('');
+    $$('button',pickEl).forEach(b=>b.onclick=()=>choose(+b.dataset.f))}
+  function choose(f){if(!pend||busy||!run)return;const[top,bot]=pend;pend=null;pickEl.innerHTML='';
+    if(top.v%f||bot.v%f){draw();return penalty(3,`${f} does not divide both ${top.v} and ${bot.v}.`)}
+    const col=COLS[pairs++%COLS.length];top.old.push([top.v,col]);bot.old.push([bot.v,col]);top.v/=f;bot.v/=f;
+    const p=5*level;score+=p;toast(stage,`÷ ${f}  +${p}`,col);msg.className='ccmsg';msg.innerHTML='';hud();draw()}
+  function left(){const tops=cells.filter(c=>c.pos==='t'),bots=cells.filter(c=>c.pos==='b');for(const a of tops)for(const b of bots)if(gcd(a.v,b.v)>1)return true;return false}
+  mb.onclick=()=>{if(busy||!run||phase!=='cancel')return;if(pend){pend=null;pickEl.innerHTML='';draw()}
+    if(left())return penalty(4,'Not yet! There is still a pair that shares a factor.');
+    phase='answer';mb.hidden=true;form.hidden=false;inp.value='';inp.focus({preventScroll:true});msg.className='ccmsg';msg.innerHTML='Now multiply: top × top, bottom × bottom.'};
+  form.onsubmit=e=>{e.preventDefault();if(busy||!run||phase!=='answer')return;
+    const T_=cells.filter(c=>c.pos==='t').reduce((m,c)=>m*c.v,1),B_=cells.filter(c=>c.pos==='b').reduce((m,c)=>m*c.v,1);const r=fracCheck([T_,B_])(inp.value);
+    if(r.bad||r.near){msg.className='ccmsg';msg.innerHTML=r.msg;return}
+    busy=true;form.hidden=true;
+    if(r.ok){const p=10*level+Math.ceil(t);score+=p;solved++;toast(stage,`Crushed! +${p}`,'#facc15');msg.className='ccmsg good';msg.innerHTML=`✓ = ${B_===1?`<b>${T_}</b>`:fr(T_,B_)}`;
+      if(solved%4===0&&level<5){level++;later(()=>toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc'),800,timers)}hud();later(newQ,1700,timers)}
+    else{lives--;hud();stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=`✗ It was ${B_===1?`<b>${T_}</b>`:fr(T_,B_)}.`;
+      if(lives<=0){run=false;return later(end,1800,timers)}later(newQ,2400,timers)}};
   function tick(dt){if(!run||busy)return;t-=dt;$('.tbar i',root).style.width=Math.max(0,t/T*100)+'%';
-    if(t<=0){busy=true;lives--;hud();stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);
-      const l=left();msg.className='ccmsg bad';msg.innerHTML=`Time's up!${l?` ${l[0]} and ${l[1]} could still cancel.`:' Everything was cancelled: press Multiply!'}`;
-      if(lives<=0){run=false;return later(end,1600,timers)}later(newQ,2400,timers)}}
+    if(t<=0){busy=true;lives--;hud();pend=null;pickEl.innerHTML='';form.hidden=true;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);
+      msg.className='ccmsg bad';msg.innerHTML=`Time's up!`;
+      if(lives<=0){run=false;return later(end,1600,timers)}later(newQ,2000,timers)}}
   function start(){lives=3;score=0;level=1;solved=0;run=true;hud();newQ();stop&&stop();stop=loop(tick)}
-  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">💥</div><h2>Game over</h2><p>You crushed <b>${solved}</b> calculations. Score <b>${score}</b> · Best ${b}</p><p class="small">Tip: look for a top and a bottom in the same times table.</p>`,'Play again',start)}
-  lives=3;score=0;level=1;hud();cells=[{f:0,pos:'t',v:4,old:[]},{f:0,pos:'b',v:9,old:[]},{f:1,pos:'t',v:3,old:[]},{f:1,pos:'b',v:8,old:[]}];sel=null;draw();
-  overlay(stage,`<div class="emo">💥</div><h2>Cancel Crush</h2><p>Make the numbers small <b>before</b> you multiply.</p><p>Tap a <b>top</b> number and a <b>bottom</b> number that share a factor: both are divided. When nothing is left to cancel, press <b>Multiply ✓</b>. Be quick!</p>`,'Start',start);
+  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">💥</div><h2>Game over</h2><p>You crushed <b>${solved}</b> calculations. Score <b>${score}</b> · Best ${b}</p>`,'Play again',start)}
+  lives=3;score=0;level=1;hud();cells=[{f:0,pos:'t',v:14,old:[]},{f:0,pos:'b',v:15,old:[]},{f:1,pos:'t',v:25,old:[]},{f:1,pos:'b',v:21,old:[]}];sel=null;pend=null;phase='cancel';draw();
+  overlay(stage,`<div class="emo">💥</div><h2>Cancel Crush</h2><p>Make the numbers small <b>before</b> you multiply.</p><ul><li>Tap a <b>top</b> number and a <b>bottom</b> number.</li><li>Choose what to divide <b>both</b> by.</li><li>When nothing is left to cancel, press <b>Multiply ✓</b> and type the answer.</li></ul><p>Wrong moves cost time. Be quick!</p>`,'Start',start);
   return()=>{run=false;stop&&stop();timers.forEach(clearTimeout)};
 }
 
@@ -1681,7 +1712,7 @@ const GAMES=gameHub($('#gpick'),$('#gpanel'),{
   bb:{topic:'BIDMAS',title:'Defuse the Bomb',emo:'💣',desc:'Do the operations in the right order before the fuse burns out.',cls:'g-night',run:bombGame},
   fl:{topic:'Multiplying and dividing fractions',title:'Flip Factory',emo:'🏭',desc:'Flip the number after ÷. Chains get longer!',cls:'g-blue',run:flipFactory},
   rr:{topic:'Multiplying and dividing fractions',title:'Recipe Rescue',emo:'🎂',desc:'“Of” means ×: change the recipe for every customer.',cls:'g-purple',run:recipeRescue},
-  cc:{topic:'Multiplying and dividing fractions',title:'Cancel Crush',emo:'💥',desc:'Cross-simplify fast, then multiply.',cls:'g-red',run:cancelCrush},
+  cc:{topic:'Multiplying and dividing fractions',title:'Cancel Crush',emo:'💥',desc:'Cross-simplify big numbers fast, then multiply.',cls:'g-red',run:cancelCrush},
   cb:{topic:'Multiplying and dividing fractions',title:'Chocolate Bar Share',emo:'🍫',desc:'Share a bar: how much of the whole does your friend get?',cls:'g-orange',run:chocBar},
   fj:{topic:'Multiplying and dividing fractions',title:'Frog Jumps',emo:'🐸',desc:'Fraction jumps: find the lily pad where the frog lands.',cls:'g-green',run:frogJumps},
   ff:{topic:'Adding and subtracting fractions',title:'Fraction Fill',emo:'🧱',desc:'Drop falling fractions to make exactly 1 whole.',cls:'g-purple',run:fractionFill},
