@@ -421,6 +421,7 @@ h3.gfold:first-child{margin-top:.4rem}
 .seg a{flex:1;text-align:center;padding:9px 0;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
 .seg a.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 /* practice folders */
+.wp{font-size:1.08rem;line-height:1.6}
 .pfolds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:.5rem 0 .8rem}
 .pfold{font:inherit;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer;color:var(--ink)}
 .pfold .emo{font-size:1.3rem;line-height:1}
@@ -569,11 +570,12 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="explore" class="view" hidden>
-  <div class="card" id="ex-area"><h2>Multiplying fractions: area model</h2><p class="small">Change the fractions. The overlap shows the answer.</p><div id="area"></div></div>
-  <div class="card" id="ex-div"><h2>Dividing fractions: how many fit?</h2><p class="small">Change the fractions. Count the groups.</p><div id="div"></div></div>
-  <div class="card" id="ex-bid"><h2>BIDMAS step by step</h2><p class="small">Type a calculation, then press Next step.</p><div id="bid"></div></div>
-  <div class="card"><h2>Compare two fractions</h2><p class="small">Change the numbers. Which fraction is bigger?</p><div id="cmp"></div></div>
-  <div class="card"><h2>Fraction wall</h2><p class="small">Tap a piece to find equal fractions.</p><div id="wall"></div></div>
+  <div class="card"><h2>Explore</h2><p class="small">Pick a topic. Change the numbers and see what happens.</p><div class="pfolds" id="exfolds"></div></div>
+  <div class="card" data-sec="md" id="ex-area"><h2>Multiplying fractions: area model</h2><p class="small">Change the fractions. The overlap shows the answer.</p><div id="area"></div></div>
+  <div class="card" data-sec="md" id="ex-div"><h2>Dividing fractions: how many fit?</h2><p class="small">Change the fractions. Count the groups.</p><div id="div"></div></div>
+  <div class="card" data-sec="bid" id="ex-bid"><h2>BIDMAS step by step</h2><p class="small">Type a calculation, then press Next step.</p><div id="bid"></div></div>
+  <div class="card" data-sec="bas" id="ex-cmp"><h2>Compare two fractions</h2><p class="small">Change the numbers. Which fraction is bigger?</p><div id="cmp"></div></div>
+  <div class="card" data-sec="bas" id="ex-wall"><h2>Fraction wall</h2><p class="small">Tap a piece to find equal fractions.</p><div id="wall"></div></div>
 </section>
 
 <section id="test" class="view" hidden>
@@ -980,6 +982,45 @@ const bidQ=(frac,L)=>()=>{const t=bidTree(L||(frac?pick([1,2,2,3]):pick([1,2,3,4
   check:frac?fracCheck([v.n,v.d],f=>nv&&f[0]*nv.d===nv.n*f[1]?LTR:''):numCheck(v.n,n=>nv&&nv.d===1&&nv.n===n?LTR:''),
   sol:bidSteps(t)}};
 
+
+/* ---------- practice: word problems (like the "Problems" sections of the fraction sheets) ---------- */
+const NAMES=['Leo','Ines','Priya','Maya','Amina','Tom','Sofia','Jonas','Elsa','Marco'];
+const two2=()=>{const n=shuffle(NAMES);return[n[0],n[1]]};
+const fa=(n,d)=>{const[x,y]=simp(n,d);return y===1?`<b>${x}</b>`:fr(x,y)};
+const wpQ=(topic,q,ans,sol,ph,hint)=>({topic,q:`<p class="wp">${q}</p>`,ph:ph||'e.g. 5/12',check:ans[1]===1&&ph==='number'?numCheck(ans[0]):fracCheck(simp(...ans),hint),sol:`<div class="steps">${sol}</div>`});
+const wpAdd=()=>{let a,b,c,d;do{[a,b,c,d]=two(pick(['mult','other','other']));[a,b]=simp(a,b);[c,d]=simp(c,d)}while(a*d+c*b>=b*d||b===d);const L=lcm(b,d),A=a*L/b,C=c*L/d,[P,Q2]=two2();
+ const eaten=`<div>${fr(a,b)} + ${fr(c,d)} = ${fr(A,L)} + ${fr(C,L)} = ${fa(A+C,L)}</div>`,left=`<div>1 − ${fa(A+C,L)} = ${fa(L-A-C,L)}</div>`;
+ return pick([
+  ()=>wpQ('Word problems',`${P} eats ${fr(a,b)} of a pizza and ${Q2} eats ${fr(c,d)} of it. What fraction of the pizza is <b>left</b>?`,[L-A-C,L],eaten+left+'<p class="small">Add what is eaten, then take it away from 1 whole.</p>'),
+  ()=>wpQ('Word problems',`${P} eats ${fr(a,b)} of a cake and ${Q2} eats ${fr(c,d)} of it. What fraction of the cake do they eat <b>altogether</b>?`,[A+C,L],eaten+'<p class="small">“Altogether” means add. Use a common denominator.</p>'),
+  ()=>wpQ('Word problems',`${P} spends ${fr(a,b)} of the pocket money on a book and ${fr(c,d)} on lunch. What fraction of the pocket money is <b>left</b>?`,[L-A-C,L],eaten+left),
+  ()=>{const[x,y,z,w]=a*d>c*b?[a,b,c,d]:[c,d,a,b];return wpQ('Word problems',`A jug has ${fr(x,y)} of a litre of water. ${P} pours out ${fr(z,w)} of a litre. How much water is left in the jug, in litres?`,[x*L/y-z*L/w,L],`<div>${fr(x,y)} − ${fr(z,w)} = ${fr(x*L/y,L)} − ${fr(z*L/w,L)} = ${fa(x*L/y-z*L/w,L)}</div>`)}])()};
+const NICE=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[4,5],[1,6],[5,6],[3,8],[5,8],[7,8],[3,10],[7,10],[9,10]];
+const nicePair=()=>{let a,b,c,d;do{[a,b]=pick(NICE);[c,d]=pick(NICE)}while(gcd(a,d)<2&&gcd(c,b)<2&&Math.random()<.6);return[a,b,c,d]};
+const wpMul=()=>{const[P]=two2();return pick([
+  ()=>{const n=rnd(2,7),d=pick([3,4,5,6]),a=proper(d);return wpQ('Word problems',`${P} does ${fr(a,d)} of an hour of homework, ${n} times a week. How many hours is that in one week?`,[n*a,d],`<div>${n} × ${fr(a,d)} = ${fa(n*a,d)} hours</div>`,'e.g. 15/4')},
+  ()=>{const n=rnd(3,9),d=pick([5,8,10,20]),a=proper(d);return wpQ('Word problems',`${n} pieces of ribbon, each ${fr(a,d)} m long, are laid end to end. How long is the line of ribbon, in metres?`,[n*a,d],`<div>${n} × ${fr(a,d)} = ${fa(n*a,d)} m</div>`,'e.g. 21/10')},
+  ()=>{const[a,b,c,d]=nicePair();return wpQ('Word problems',`A tank is ${fr(a,b)} full of water. ${P} uses ${fr(c,d)} of the water in the tank. What fraction of the <b>whole</b> tank does ${P} use?`,[a*c,b*d],`<div>${fr(c,d)} of ${fr(a,b)} = ${fr(c,d)} × ${fr(a,b)} = ${fa(a*c,b*d)}</div><p class="small">“Of” means ×.</p>`)},
+  ()=>{const[a,b,c,d]=nicePair();return wpQ('Word problems',`${P} has ${fr(a,b)} of a pizza left and eats ${fr(c,d)} of what is left. What fraction of the <b>whole</b> pizza does ${P} eat?`,[a*c,b*d],`<div>${fr(c,d)} × ${fr(a,b)} = ${fa(a*c,b*d)}</div><p class="small">“Of what is left” means × the part that is left.</p>`)},
+  ()=>{const[a,b,c,d]=nicePair();return wpQ('Word problems',`A recipe needs ${fr(a,b)} of a cup of sugar. ${P} makes only ${fr(c,d)} of the recipe. How much sugar does ${P} need, in cups?`,[a*c,b*d],`<div>${fr(c,d)} × ${fr(a,b)} = ${fa(a*c,b*d)} cup</div>`)},
+  ()=>{const[a,b,c,d]=nicePair();return wpQ('Word problems',`A garden is ${fr(a,b)} km long and ${fr(c,d)} km wide. What is its area in km²?`,[a*c,b*d],`<div>Area = length × width = ${fr(a,b)} × ${fr(c,d)} = ${fa(a*c,b*d)} km²</div>`)}])()};
+const wpDiv=()=>{const[P]=two2();return pick([
+  ()=>{const k=pick([2,3,4,5,8]),n=rnd(2,6);return wpQ('Word problems',`How many glasses of ${fr(1,k)} litre can be filled from ${n} litres of water?`,[n*k,1],`<div>${n} ÷ ${fr(1,k)} = ${n} × ${k} = <b>${n*k}</b> glasses</div><p class="small">Each litre fills ${k} glasses.</p>`,'number')},
+  ()=>{const[a,b]=pick([[3,4],[2,3],[3,5],[2,5],[5,6]]),m=rnd(2,6),W=a*m;return wpQ('Word problems',`A baker uses ${fr(a,b)} kg of flour for each loaf. How many loaves can she make from ${W} kg of flour?`,[m*b,1],`<div>${W} ÷ ${fr(a,b)} = ${W} × ${fr(b,a)} = ${fa(W*b,a)} loaves</div><p class="small">How many ${fr(a,b)} kg fit into ${W} kg? Divide.</p>`,'number')},
+  ()=>{const[c,d]=pick([[1,8],[1,6],[1,12],[3,16],[1,10],[1,4]]),k=rnd(2,8),[hn,hd]=simp(k*c,d);if(hd===1)return wpDiv();return wpQ('Word problems',`A ribbon is ${fr(hn,hd)} m long. It is cut into pieces that are each ${fr(c,d)} m long. How many pieces are there?`,[k,1],`<div>${fr(hn,hd)} ÷ ${fr(c,d)} = ${fr(hn,hd)} × ${fr(d,c)} = <b>${k}</b> pieces</div>`,'number')},
+  ()=>{const[c,d]=pick([[1,12],[1,8],[3,16],[1,6],[1,10]]),k=rnd(2,8),[hn,hd]=simp(k*c,d);if(hd===1)return wpDiv();return wpQ('Word problems',`${P} has ${fr(hn,hd)} of a litre of juice. Each glass holds ${fr(c,d)} of a litre. How many glasses can ${P} fill?`,[k,1],`<div>${fr(hn,hd)} ÷ ${fr(c,d)} = ${fr(hn,hd)} × ${fr(d,c)} = <b>${k}</b> glasses</div>`,'number')},
+  ()=>{const[a,b]=pick([[3,4],[2,3],[1,2],[3,5]]),n=pick([2,3,4]);return wpQ('Word problems',`${P} shares ${fr(a,b)} of a pizza equally between ${n} friends. What fraction of the whole pizza does each friend get?`,[a,b*n],`<div>${fr(a,b)} ÷ ${n} = ${fr(a,b)} × ${fr(1,n)} = ${fa(a,b*n)}</div>`)}])()};
+const wpTwo=()=>{const[P]=two2();return pick([
+  ()=>{let N,a,b,c,d;do{[a,b]=pick([[3,4],[2,3],[1,2],[3,5],[5,6],[2,5]]);[c,d]=pick([[2,3],[1,2],[3,4],[1,3],[3,5]]);N=rnd(20,32)}while(N%b||(N*a/b)%d);const B=N*a/b,C=B*c/d;
+   return wpQ('Word problems',`There are ${N} students in a class. ${fr(a,b)} of them have a bike, and ${fr(c,d)} of those cycle to school. How many students cycle to school?`,[C,1],`<div>${fr(a,b)} of ${N} = ${B} students have a bike</div><div>${fr(c,d)} of ${B} = <b>${C}</b> cycle to school</div><p class="small">Or in one go: ${fr(c,d)} × ${fr(a,b)} × ${N} = ${C}.</p>`,'number')},
+  ()=>{let V,a,b,c,d;do{[a,b]=pick([[5,8],[3,4],[2,3],[4,5],[3,5]]);[c,d]=pick([[2,5],[1,3],[1,4],[1,2],[2,3]]);V=pick([20,24,30,36,40,48,60])}while((V*a)%b||(V*a/b*c)%d);const W=V*a/b,U=W*c/d;
+   return wpQ('Word problems',`A ${V}-litre tank is ${fr(a,b)} full. ${P} uses ${fr(c,d)} of the water in it. How many litres are left?`,[W-U,1],`<div>Water in the tank: ${fr(a,b)} × ${V} = ${W} litres</div><div>${P} uses ${fr(c,d)} × ${W} = ${U} litres</div><div>Left: ${W} − ${U} = <b>${W-U}</b> litres</div>`,'number')},
+  ()=>{const[a,b]=pick([[1,2],[1,3],[2,3],[3,4]]),[c,d]=pick([[1,3],[1,4],[1,2],[2,5]]);const L=b*d,r=simp(b-a,b);
+   return wpQ('Word problems',`${P} has ${fr(a,b)} of a pizza left and eats ${fr(c,d)} of what is left. What fraction of the whole pizza is <b>still left</b> now?`,[a*(d-c),b*d],`<div>${P} eats ${fr(c,d)} × ${fr(a,b)} = ${fa(a*c,b*d)}</div><div>Left: ${fr(a,b)} − ${fa(a*c,b*d)} = ${fa(a*(d-c),b*d)}</div><p class="small">Or: ${fr(d-c,d)} of ${fr(a,b)} is left.</p>`)}])()};
+const WPALL=[wpAdd,wpMul,wpDiv,wpTwo];
+const wpMix=()=>pick(WPALL)();
+const wpPair=()=>{const s=shuffle(WPALL).slice(0,2);return s};
+
 /* ---------- practice folders ---------- */
 function folderPanel(foldEl,chipsEl,panelEl,folders){const keyF={};folders.forEach((f,i)=>Object.keys(f.items).forEach(k=>keyF[k]=i));
  const go=k=>{const fi=keyF[k],f=folders[fi];
@@ -994,14 +1035,19 @@ function folderPanel(foldEl,chipsEl,panelEl,folders){const keyF={};folders.forEa
 const PRACTICE=folderPanel($('#pfolds'),$('#pchips'),$('#ppanel'),[
  {emo:'✖️',label:'Fractions × and ÷',items:{fw:{label:'Fraction × whole number',gen:fxw},mu:{label:'Multiplying fractions',gen:mulF},wd:{label:'Whole number ÷ fraction',gen:wdiv},
    dv:{label:'Dividing fractions',gen:divF},md:{label:'× and ÷ mixed',gen:mdMix},ng:{label:'Negative fractions',gen:negF}}},
+ {emo:'📝',label:'Word problems',items:{wa:{label:'+ and −',gen:wpAdd},wm:{label:'× (“of”)',gen:wpMul},wd2:{label:'÷ (how many fit?)',gen:wpDiv},wt:{label:'Two steps',gen:wpTwo},wx:{label:'Mixed',gen:wpMix}}},
  {emo:'🧮',label:'BIDMAS',items:{bf:{label:'With fractions',gen:bidQ(true)},bw:{label:'Whole numbers (S1 revision)',gen:bidQ(false)}}},
  {emo:'➕',label:'Fractions + and −',items:{as:{label:'Mixed practice',gen:addsub()},a1:{label:'Same denominator',gen:addsub(null,'same')},a2:{label:'Different denominators',gen:addsub(null,'other')}}},
  {emo:'🧩',label:'Fraction basics',items:{eq:{label:'Equivalent fractions',gen:equiv},si:{label:'Simplifying',gen:simplify},cd:{label:'Lowest common denominator',gen:lcd},
    cp:{label:'Which is bigger?',gen:compare},or:{label:'Ordering',gen:order},hl:{label:'HCF and LCM',gen:hcflcm}}},
  {emo:'🎯',label:'Rounding',items:{r1:{label:'Decimal places',gen:rounding},r2:{label:'Significant figures',gen:sigfig},sc:{label:'Counting significant figures',gen:sfCount},pc:{label:'Precision',gen:precision}}}]);
+const EXSEC=[['md','✖️','Fractions × and ÷'],['bid','🧮','BIDMAS'],['bas','🧩','Fraction basics']];
+function exShow(sec){$('#exfolds').innerHTML=EXSEC.map(([k,e,t])=>`<button type="button" class="pfold${k===sec?' on':''}" data-s="${k}"><span class="emo">${e}</span><b>${t}</b></button>`).join('');
+ $$('#explore .card[data-sec]').forEach(c=>c.hidden=c.dataset.sec!==sec)}
+$('#exfolds').onclick=e=>{const b=e.target.closest('.pfold');if(b)exShow(b.dataset.s)};exShow('md');
 areaModel($('#area'));divModel($('#div'));bidmasStep($('#bid'));comparer($('#cmp'));wall($('#wall'));
-quiz($('#quiz'),()=>[rounding,rounding,sigfig,sigfig,sfCount,precision,addsub('+','other'),addsub('−','other'),fxw,mulF,wdiv,divF,bidQ(true,1),bidQ(true,2),bidQ(true,3)],
- '15 questions like the test: rounding, significant figures and precision, + − × ÷ with fractions, and BIDMAS. One try each, answers in simplest form (improper fractions are fine). <b>No calculator!</b>');
+quiz($('#quiz'),()=>[rounding,rounding,sigfig,sigfig,sfCount,precision,addsub('+','other'),addsub('−','other'),fxw,mulF,wdiv,divF,bidQ(true,1),bidQ(true,2),bidQ(true,3),...wpPair()],
+ '17 questions like the test: rounding, significant figures and precision, + − × ÷ with fractions, BIDMAS and two word problems. One try each, answers in simplest form (improper fractions are fine). <b>No calculator!</b>');
 tabs();
 </script><script>const GK={best(k,v){try{const o=+localStorage.getItem('g_'+k)||0;if(v!==undefined&&v>o){localStorage.setItem('g_'+k,v);return v}return Math.max(o,v||0)}catch(e){return v||0}}};
 function overlay(stage,html,btnText,onBtn){const o=document.createElement('div');o.className='ovl';o.innerHTML=html+(btnText?`<button type="button" class="btn">${btnText}</button>`:'');stage.appendChild(o);if(btnText)$('.btn',o).onclick=()=>{o.remove();onBtn()};return o}
@@ -1690,7 +1736,7 @@ $('#mapin').addEventListener('click',e=>{const t=e.target.closest('.stop');if(!t
 $('#pop').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePop();return}
   const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>PRACTICE.open(chip),0);
     if(a.dataset.game)GAMES.later(a.dataset.game);if(a.dataset.exp)wantExp=a.dataset.exp}});
-let wantExp=null;addEventListener('hashchange',()=>{if(wantExp&&location.hash==='#explore'){const el=document.getElementById(wantExp);wantExp=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),30)}});
+let wantExp=null;addEventListener('hashchange',()=>{if(wantExp&&location.hash==='#explore'){const el=document.getElementById(wantExp);wantExp=null;if(el&&el.dataset.sec)exShow(el.dataset.sec);if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),30)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 addEventListener('hashchange',()=>{closePop();if(location.hash==='#map'||!location.hash){mapW=0;drawMap()}});
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(drawMap,120)});
