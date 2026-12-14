@@ -425,6 +425,117 @@ h3.gfold:first-child{margin-top:.4rem}
 .nextck small{display:block;color:var(--soft)}
 .nextck b{display:block;font-size:1.35rem}
 .nextck span{color:var(--soft)}
+/* explore: dividing + BIDMAS */
+.dv{width:100%;max-width:600px;display:block;margin:.4rem 0}
+.xe{line-height:2.2}
+.xe .xo{margin:0 .25em}
+.xe .xb{color:#2563eb;font-weight:700}
+.xh{border-radius:8px;padding:1px 4px}
+.tg-b{background:#dbeafe;color:#1e40af}.tg-i{background:#ede9fe;color:#5b21b6}.tg-m{background:#ffedd5;color:#9a3412}.tg-a{background:#dcfce7;color:#166534}.tg-ans{background:var(--teal);color:#fff}
+.bxf input{width:260px}
+.bxlines{margin:.6rem 0}
+.bxl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line);font-size:1.25rem}
+.bxeq{color:var(--mute);font-weight:700}
+.bxe{font-weight:600}
+.bxtag{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;margin-left:auto}
+/* map pop-up: games and explore */
+.pminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 10px}
+.pgame{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:#fff;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.pgame .emo{font-size:1.6rem;line-height:1}
+.pgame b,.pexp b{font-weight:600;font-size:.92rem;line-height:1.2}
+.pexp{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--tealbg);color:var(--teal);text-decoration:none}
+.pxi{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1rem;flex:none}
+/* flip factory */
+.fl{background:linear-gradient(180deg,#1e293b,#334155)}
+.fl .flrule{text-align:center;margin:2px 12px 0;font-size:.95rem;color:#e2e8f0}
+.fl .belt{position:relative;height:120px;margin:16px 0 6px;overflow:hidden}
+.fl .track{position:absolute;left:0;right:0;top:12px;height:96px;background:repeating-linear-gradient(90deg,#475569 0 18px,#3f4b5e 18px 36px);border-top:4px solid #64748b;border-bottom:4px solid #64748b;animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:36px 0}}
+.fl .mach{position:absolute;right:0;top:0;bottom:0;width:58px;background:linear-gradient(180deg,#0f172a,#1e293b);border-left:4px solid #f59e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;border-radius:10px 0 0 10px}
+.fl .mach span{font-size:1.8rem;animation:gear 2s linear infinite}
+.fl .mach small{font-size:1.4rem;font-weight:800;color:#fbbf24}
+@keyframes gear{to{transform:rotate(360deg)}}
+.fl .pair{position:absolute;left:0;top:10px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:14px;background:rgba(15,23,42,.55)}
+.fl .pair.okp{box-shadow:0 0 0 3px #4ade80}.fl .pair.badp{box-shadow:0 0 0 3px #f87171}
+.fl .pop{font-size:1.6rem;font-weight:800;color:#fff;min-width:26px;text-align:center;position:relative;z-index:1}
+.fl .blk{font:inherit;min-width:58px;height:62px;border:0;border-radius:12px;background:#fbbf24;color:#1f2937;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 0 #b45309;touch-action:manipulation;display:grid;place-items:center;padding:0 6px}
+.fl .blk.flp{background:#38bdf8;box-shadow:0 4px 0 #0369a1}
+.fl .blk.spin{animation:flipy .3s}
+@keyframes flipy{50%{transform:rotateY(90deg)}}
+.fl .flmsg{margin:6px 12px 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);text-align:center;min-height:2.8em;font-size:1rem}
+.fl .flmsg.good{background:rgba(34,197,94,.18)}.fl .flmsg.bad{background:rgba(239,68,68,.22)}
+/* recipe rescue */
+.rr{background:linear-gradient(180deg,#fdf2f8,#fce7f3)}
+.rr .ovl{background:rgba(253,242,248,.97)}
+.rr .rrc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px 14px;margin:0 12px 8px}
+.rr .face{font-size:2.4rem;min-width:2.6rem;text-align:center}
+.rr .bubble{font-weight:600;font-size:1.02rem}
+.rr .pat{height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;margin-top:6px}
+.rr .pat i{display:block;height:100%;background:#22c55e;transition:width .2s linear}
+.rr .rrcard{background:#fffbeb;border:2px solid #f9a8d4;border-radius:16px;margin:0 12px;padding:6px 12px}
+.rr .rrh{font-size:.92rem;color:#9d174d;padding:6px 0;border-bottom:1px dashed #f9a8d4}
+.rr .rrrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #fbcfe8}
+.rr .rrrow:last-child{border-bottom:0}
+.rr .rrrow.on{background:#fff;margin:0 -12px;padding:8px 12px}
+.rr .rrl{flex:1 1 200px;font-size:1.02rem}
+.rr .rrhint{display:block;font-size:.85rem;color:#be185d;margin-top:2px}
+.rr .rrf input{width:130px}
+.rr .rrf .btn{background:#db2777}
+.rr .rrres{font-weight:600;display:flex;align-items:center;gap:6px}
+.rr .rrres.ok{color:#15803d}.rr .rrres.no{color:#b91c1c}.rr .rrres.wait{color:#9ca3af}
+.rr .cups{display:inline-flex;gap:2px}
+.rr .rrmsg{text-align:center;padding:10px 14px 14px;min-height:2.6em;font-size:1.02rem}
+.rr .rrmsg.good{color:#15803d}.rr .rrmsg.bad{color:#b91c1c}.rr .rrmsg.warn{color:#b45309}
+.rr .nextb{background:#db2777;box-shadow:0 3px 0 #9d174d;margin-top:8px}
+/* cancel crush */
+.cc{background:linear-gradient(180deg,#312e81,#4c1d95)}
+.cc .tbar{height:7px;margin:0 14px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.cc .tbar i{display:block;height:100%;background:#facc15;transition:width .1s linear}
+.cc .ccq{text-align:center;margin:10px 12px 0;color:#e9d5ff}
+.cc .ccb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:18px 8px 8px;min-height:190px}
+.cc .ccf{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.cc .ccf>i{display:block;width:100%;min-width:60px;height:4px;border-radius:2px;background:#fff}
+.cc .ccf.whole{justify-content:center}
+.cc .ccx{font-size:2rem;font-weight:800;color:#c4b5fd}
+.cc .cn{font:inherit;min-width:62px;border:2px solid transparent;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px 8px;touch-action:manipulation}
+.cc .cn .cur{font-size:2rem;font-weight:800;line-height:1.1}
+.cc .cn s{font-size:.95rem;font-weight:700;opacity:.95;text-decoration-thickness:2px}
+.cc .cn s,.cc .cn s *{text-decoration-color:currentColor}
+.cc .cn.sel{border-color:#facc15;background:rgba(250,204,21,.25)}
+.cc .ccgo{text-align:center}
+.cc .ccm{background:#facc15;color:#1f2937;box-shadow:0 4px 0 #a16207;font-size:1.1rem;padding:10px 26px}
+.cc .ccmsg{text-align:center;padding:10px 14px 16px;min-height:2.6em;font-size:1.1rem}
+.cc .ccmsg.bad{color:#fecaca}.cc .ccmsg.good{color:#bbf7d0}
+.cc .ccmsg .frac{color:#fff}
+/* defuse the bomb */
+.bb{background:radial-gradient(circle at 50% 0,#3f1d1d,#0f172a 70%)}
+.bb .bbtop{display:flex;align-items:center;gap:10px;padding:0 14px}
+.bb .bomb{font-size:2.2rem}
+.bb .fuse{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.bb .fuse i{display:block;height:100%;background:#f59e0b;transition:width .1s linear}
+.bb .clock{font-family:ui-monospace,monospace;font-size:1.4rem;font-weight:700;color:#f87171;min-width:2.2em;text-align:right}
+.bb .bbleg{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.bb .bbleg span{font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.bb .bbhist{text-align:center;color:#94a3b8;font-size:1.05rem;padding:8px 10px 0;min-height:1.2em}
+.bb .bbhist .xo{color:#94a3b8}
+.bb .bbx{text-align:center;font-size:1.7rem;font-weight:700;padding:6px 8px 4px;min-height:2.4em}
+.bb .xo{font:inherit;color:#fff}
+.bb button.xo{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-width:42px;height:42px;padding:0 6px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);cursor:pointer;vertical-align:middle;font-size:1.4rem;touch-action:manipulation}
+.bb button.xo:hover{border-color:#facc15}
+.bb button.xo.nope{border-color:#ef4444;background:rgba(239,68,68,.35)}
+.bb button.xp{min-width:34px;font-size:1.3rem;margin-left:2px}
+.bb .xsel{background:#facc15;color:#1f2937}.bb .xsel .xo,.bb .xsel .xb{color:#1f2937}
+.bb .xdone{background:rgba(250,204,21,.18)}
+.bb .xb{color:#93c5fd}
+.bb .bbin{display:flex;justify-content:center;align-items:center;gap:8px;font-size:1.4rem;font-weight:700;margin:4px 0}
+.bb .bbin input{font:inherit;width:96px;padding:6px 10px;border-radius:10px;border:2px solid #facc15;background:#0b1220;color:#fff;text-align:center}
+.bb .bbin .btn{background:#facc15;color:#1f2937}
+.bb .bbmsg{text-align:center;padding:8px 14px 16px;min-height:2.6em;font-size:1.05rem}
+.bb .bbmsg.bad{color:#fca5a5}.bb .bbmsg.good{color:#86efac}.bb .bbmsg.warn{color:#fde68a}
+.bb .nextb{background:#f59e0b;color:#1f2937;margin-top:8px}
+.stage.boom{animation:boom .5s}
+@keyframes boom{0%,100%{filter:none}30%{filter:brightness(2.2) saturate(2)}}
+.cb .cbans{justify-content:center;margin-top:10px}
 </style>
 </head><body>
 <header class="top"><div class="topin"><a class="brand" href="#map"><span class="logo">S2</span><span><b>S2 Maths</b><small>Oreste Campagner · Tallinn European School</small></span></a><nav class="tabs" aria-label="Main"><a href="#map" data-v="map"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span><span>Map</span></a><a href="#sheets" data-v="sheets"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span><span>Sheets</span></a><a href="#practice" data-v="practice"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><span>Practice</span></a><a href="#explore" data-v="explore"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Explore</span></a><a href="#games" data-v="games"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 12v3M6.5 13.5h3M15 13h.01M17 14.5h.01"/></svg></span><span>Games</span></a><a href="#test" data-v="test"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span>Test prep</span></a></nav></div></header>
@@ -448,7 +559,9 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="explore" class="view" hidden>
-  <div class="card"><h2>Multiplying fractions: area model</h2><p class="small">Change the fractions. The overlap shows the answer.</p><div id="area"></div></div>
+  <div class="card" id="ex-area"><h2>Multiplying fractions: area model</h2><p class="small">Change the fractions. The overlap shows the answer.</p><div id="area"></div></div>
+  <div class="card" id="ex-div"><h2>Dividing fractions: how many fit?</h2><p class="small">Change the fractions. Count the groups.</p><div id="div"></div></div>
+  <div class="card" id="ex-bid"><h2>BIDMAS step by step</h2><p class="small">Type a calculation, then press Next step.</p><div id="bid"></div></div>
   <div class="card"><h2>Compare two fractions</h2><p class="small">Change the numbers. Which fraction is bigger?</p><div id="cmp"></div></div>
   <div class="card"><h2>Fraction wall</h2><p class="small">Tap a piece to find equal fractions.</p><div id="wall"></div></div>
 </section>
@@ -683,12 +796,106 @@ function wall(el){const DS=[1,2,3,4,5,6,8,10,12],W=420,RH=40;let sel=null;
   el.innerHTML=s+`<div class="cmp" aria-live="polite">${sel?eq:'<span class="small" style="font-weight:400">Tap a piece to start.</span>'}</div>`;
   $$('rect',el).forEach(r=>r.onclick=()=>{sel=simp(+r.dataset.n,+r.dataset.d);render()})};render()}
 
+/* ---------- exact fractions + BIDMAS expressions (Explore and Defuse the Bomb) ---------- */
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const qOp=(o,a,b)=>o==='+'?Q(a.n*b.d+b.n*a.d,a.d*b.d):o==='−'?Q(a.n*b.d-b.n*a.d,a.d*b.d):o==='×'?Q(a.n*b.n,a.d*b.d):Q(a.n*b.d,a.d*b.n);
+const qPow=(a,e)=>{let r=Q(1);for(let i=0;i<e;i++)r=qOp('×',r,a);return r};
+const qHtml=q=>(q.n<0?MINUS:'')+(q.d===1?Math.abs(q.n):fr(Math.abs(q.n),q.d));
+let EXID=0;
+const xNum=v=>({t:'num',v:typeof v==='number'?Q(v):v,id:++EXID});
+const xOp=(o,l,r)=>({t:'op',o,l,r,par:false,id:++EXID});
+const xPow=(c,e)=>({t:'pow',c,e,id:++EXID});
+const PREC={'+':1,'−':1,'×':2,'÷':2};
+function xVal(n){if(n.t==='num')return n.v;if(n.t==='pow')return qPow(xVal(n.c),n.e);const b=xVal(n.r);if(n.o==='÷'&&b.n===0)throw new Error('div0');return qOp(n.o,xVal(n.l),b)}
+/* brackets that the structure needs (for made-up expressions) */
+function xMarkPar(t){const go=(n,pp,side)=>{if(n.t==='num')return;if(n.t==='pow'){if(n.c.t==='op')n.c.par=true;go(n.c,9,'l');return}
+  const p=PREC[n.o];n.par=n.par||p<pp||(p===pp&&side==='r');go(n.l,p,'l');go(n.r,p,'r')};go(t,0,'l');return t}
+const xReady=n=>n.t==='op'?n.l.t==='num'&&n.r.t==='num':n.t==='pow'&&n.c.t==='num';
+const xType=n=>n.t==='pow'?3:PREC[n.o];
+/* which operations may be done next: brackets first, then in each bracket powers, × ÷, + − (left to right comes from the tree) */
+function xNext(t){const r=[];const go=(n,grp,inB)=>{const g=n.par&&n.t!=='num'?n:grp,b=inB||(n.par&&n.t!=='num');if(xReady(n))r.push({n,g,b,ty:xType(n)});
+  if(n.t==='op'){go(n.l,g,b);go(n.r,g,b)}else if(n.t==='pow')go(n.c,g,b)};go(t,'root',false);
+  const anyB=r.some(x=>x.b);return{all:r,ok:r.filter(x=>(!anyB||x.b)&&x.ty>=Math.max(...r.filter(y=>y.g===x.g).map(y=>y.ty)))}}
+function xWhy(t,n){const sub=f=>{let r=false;const go=m=>{if(m!==n&&f(m))r=true;if(m.t==='op'){go(m.l);go(m.r)}else if(m.t==='pow')go(m.c)};go(n);return r};
+  const P='Powers come before × ÷ + −.',M='× and ÷ come before + and −.';
+  if(!xReady(n)){if(sub(m=>m.par&&m.t!=='num'))return'Brackets first!';if(sub(m=>m.t==='pow'))return P;if(n.t==='op'&&sub(m=>m.t==='op'&&PREC[m.o]>PREC[n.o]))return M;return'Same level: work from left to right.'}
+  const nx=xNext(t),me=nx.all.find(x=>x.n===n);if(nx.all.some(x=>x.b)&&!me.b)return'Brackets first!';
+  return Math.max(...nx.all.filter(x=>x.g===me.g).map(x=>x.ty))===3?P:M}
+const xCollapse=n=>{const v=xVal(n);n.t='num';n.v=v;delete n.l;delete n.r;delete n.c;delete n.o;return v};
+/* draw an expression. opt.tap: operations are buttons; opt.hi: node to highlight with class opt.hc */
+function xHtml(t,opt={}){const go=(n,ctx)=>{let s;
+  if(n.t==='num'){s=`<span class="xn">${qHtml(n.v)}</span>`;if((n.v.n<0&&ctx!=='first')||(ctx==='base'&&n.v.d!==1))s=`<span class="xb">(</span>${s}<span class="xb">)</span>`}
+  else if(n.t==='pow')s=go(n.c,'base')+(opt.tap?`<button type="button" class="xo xp" data-id="${n.id}" aria-label="squared">${n.e===2?'²':n.e===3?'³':'^'+n.e}</button>`:`<sup class="xs">${n.e}</sup>`);
+  else{const o=opt.tap?`<button type="button" class="xo" data-id="${n.id}">${n.o}</button>`:`<span class="xo">${n.o}</span>`;s=go(n.l,ctx==='first'&&!n.par?'first':'')+o+go(n.r,'')}
+  if(n.par&&n.t!=='num')s=`<span class="xb">(</span>${s}<span class="xb">)</span>`;
+  if(opt.hi===n)s=`<span class="xh ${opt.hc||''}">${s}</span>`;return s};return`<span class="xe">${go(t,'first')}</span>`}
+const xFind=(t,id)=>{let f=null;const go=n=>{if(n.id===id)f=n;if(n.t==='op'){go(n.l);go(n.r)}else if(n.t==='pow')go(n.c)};go(t);return f};
+function xParse(src){const s=String(src).replace(/\s+/g,'').replace(/[x*·]/gi,'×').replace(/[\/:]/g,'÷').replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');let i=0;
+  const peek=()=>s[i],err=m=>{throw new Error(m)};
+  if(!s)err('Type a calculation first.');if(s.length>60)err('That is too long. Try a shorter one.');
+  function expr(){let l=term();while(peek()==='+'||peek()==='-'){const o=s[i++]==='+'?'+':'−';l=xOp(o,l,term())}return l}
+  function term(){let l=power();while(peek()==='×'||peek()==='÷'||peek()==='('){let o='×';if(peek()!=='(')o=s[i++];l=xOp(o,l,power())}return l}
+  function power(){let b=atom();while(peek()==='^'){i++;const m=s.slice(i).match(/^\d/);if(!m||+m[0]<2)err('After ^ type 2 or 3, like 5^2.');i++;if(b.t==='op')b.par=true;b=xPow(b,+m[0])}return b}
+  function atom(){const c=peek();
+    if(c==='('){i++;const e=expr();if(peek()!==')')err('A bracket is missing: “)”.');i++;if(e.t!=='num')e.par=true;return e}
+    if(c==='-'){i++;const a=atom();if(a.t==='num')return xNum(Q(-a.v.n,a.v.d));return xOp('×',xNum(-1),a)}
+    const m=s.slice(i).match(/^\d+(\.\d+)?/);if(!m)err(c?`I don't understand “${c}”.`:'The calculation ends too early.');i+=m[0].length;
+    const[w,f='']=m[0].split('.');if(m[0].length>6)err('Use smaller numbers.');return xNum(Q(Number(w+f),10**f.length))}
+  const t=expr();if(i<s.length)err(peek()===')'?'There is an extra “)”.':`I don't understand “${peek()}”.`);return t}
+
+/* ---------- Explore: dividing fractions (how many groups fit?) ---------- */
+function divModel(el){const st={a:3,b:4,c:3,d:8,step:1};
+ const stepper=k=>`<span class="step"><button type="button" data-k="${k}" data-v="-1" aria-label="less">−</button><span>${st[k]}</span><button type="button" data-k="${k}" data-v="1" aria-label="more">+</button></span>`;
+ const GC=['#f59e0b','#8b5cf6'],GL=['#fde68a','#ddd6fe'];
+ const render=()=>{const{a,b,c,d,step}=st,L=lcm(b,d),A=a*L/b,C=c*L/d,Wn=Math.max(1,Math.ceil(a/b));
+  const per=step===1?b:L,shaded=step===1?a:A,X0=8,RW=560,RH=44,GAP=26,TOP=22,F='font-family="Lexend,sans-serif"';
+  let g=`<svg class="dv" viewBox="0 0 ${X0*2+RW} ${TOP+Wn*(RH+GAP)}" role="img" aria-label="${a}/${b} divided by ${c}/${d}">`;
+  for(let w=0;w<Wn;w++){const y=TOP+w*(RH+GAP),pw=RW/per;
+   for(let k=0;k<per;k++){const idx=w*per+k,x=X0+k*pw;let fill='#fff',dash='';
+    if(idx<shaded){fill='#14b8a6';if(step>=3){const gi=Math.floor(idx/C),part=A%C&&gi===Math.floor(A/C);fill=part?GL[gi%2]:GC[gi%2]}}
+    else if(step>=3&&A%C&&idx<(Math.floor(A/C)+1)*C){fill='#f8fafc';dash='stroke-dasharray="4 3"'}
+    g+=`<rect x="${x}" y="${y}" width="${pw}" height="${RH}" fill="${fill}" stroke="#64748b" stroke-width="${per>40?.5:1}" ${dash}/>`;
+    if(step>=3&&idx<shaded&&idx%C===0&&C*pw>=14)g+=`<text x="${x+Math.min(C,per-k)*pw/2}" y="${y+RH/2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937" ${F}>${Math.floor(idx/C)+1}</text>`}
+   if(step>=2&&L!==b)for(let k=1;k<b;k++)g+=`<line x1="${X0+k*RW/b}" y1="${y}" x2="${X0+k*RW/b}" y2="${y+RH}" stroke="#0f766e" stroke-width="2.2"/>`;
+   g+=`<rect x="${X0}" y="${y}" width="${RW}" height="${RH}" fill="none" stroke="#0f172a" stroke-width="2.5"/><text x="${X0}" y="${y-6}" font-size="13" fill="#64748b" ${F}>whole ${w+1}</text>`}
+  g+='</svg>';
+  const[qn,qd]=simp(A,C),full=Math.floor(A/C),rest=A%C,ans=qd===1?`<b>${qn}</b>`:fr(qn,qd);
+  const lines=[`<span style="color:#0f766e">Shade ${fr(a,b)}${a>b?': more than 1 whole':''}.</span>`,
+   `Cut every whole into <b>${L}</b> pieces. ${fr(a,b)} = ${fr(A,L)} and ${fr(c,d)} = ${fr(C,L)}.`,
+   `<span style="color:#b45309">Make groups of <b>${C}</b> piece${C>1?'s':''}. ${A} ÷ ${C} = ${rest?`${full} groups and ${fr(rest,C)} of a group`:`<b>${full}</b> group${full>1?'s':''}`}.</span>`,
+   `<span style="color:#6d28d9">Faster: keep, flip, multiply. ${fr(a,b)} × ${fr(d,c)} = ${fr(a*d,b*c)}${a*d!==qn||b*c!==qd?` = ${ans}`:''}</span>`];
+  el.innerHTML=`<div class="ctrl"><span class="amf">${stepper('a')} <b>/</b> ${stepper('b')}</span><b>÷</b><span class="amf">${stepper('c')} <b>/</b> ${stepper('d')}</span></div>
+   ${g}<div class="amsteps" style="margin-top:8px">${[1,2,3,4].map(i=>`<button type="button" class="btn ${step===i?'':'ghost'} amst" data-s="${i}">Step ${i}</button>`).join('')}</div>
+   <ol class="amlist">${lines.slice(0,step).map(x=>`<li>${x}</li>`).join('')}</ol>
+   <div class="cmp" aria-live="polite">${step>=3?`${fr(a,b)} ÷ ${fr(c,d)} = ${ans}`:'<span class="small" style="font-weight:400">Go to Step 3 to see the answer.</span>'}</div>`;
+  $$('.step button',el).forEach(bt=>bt.onclick=()=>{const k=bt.dataset.k,v=st[k]+Number(bt.dataset.v);
+    if(k==='b'||k==='d'){if(v<1||v>8)return;st[k]=v;if(k==='b'&&st.a>3*v)st.a=3*v;if(k==='d'&&st.c>v)st.c=v}
+    else{const hi=k==='a'?3*st.b:st.d;if(v<1||v>hi)return;st[k]=v}render()});
+  $$('.amst',el).forEach(bt=>bt.onclick=()=>{st.step=+bt.dataset.s;render()})};render()}
+
+/* ---------- Explore: BIDMAS step by step ---------- */
+const BXT={b:['tg-b','B · brackets first'],i:['tg-i','I · powers'],m:['tg-m','DM · × and ÷, left to right'],a:['tg-a','AS · + and −, left to right']};
+function bidmasStep(el){const EX=['20 − 3 × (2 + 4)','(5 + 3)² ÷ 4 − 6','18 ÷ 3 × 2 + 1','40 − 2 × 3²','(12 − 4) ÷ 2 + 3 × 5','2 × (7 − 3)² − 5','3 + 4 × 5 − 6','1/2 + 3/4 × 2'];let ix=0,tree,lines;
+ el.innerHTML=`<form class="ans bxf"><input aria-label="Calculation" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Go</button></form>
+  <p class="small">Use * or x for ×, / for ÷, ^2 for squared.</p><div class="bxlines" aria-live="polite"></div>
+  <div class="row"><button type="button" class="btn nxs">Next step →</button><button type="button" class="btn ghost exs">Another example</button></div>`;
+ const inp=$('input',el),box=$('.bxlines',el),nb=$('.nxs',el);
+ const tag=x=>x.b?'b':x.ty===3?'i':x.ty===2?'m':'a';
+ const line=()=>{if(tree.t==='num')return`<div class="bxl"><span class="bxe">= ${xHtml(tree)}</span><span class="bxtag tg-ans">Answer</span></div>`;
+   const nx=xNext(tree).ok[0],k=BXT[tag(nx)];return`<div class="bxl">${lines.length?'<span class="bxeq">=</span>':''}<span class="bxe">${xHtml(tree,{hi:nx.n,hc:k[0]})}</span><span class="bxtag ${k[0]}">${k[1]}</span></div>`};
+ const show=()=>{box.innerHTML=lines.join('');nb.disabled=tree.t==='num'};
+ const load=src=>{try{tree=xParse(src);xVal(tree)}catch(e){box.innerHTML=`<p class="fb warn">${e.message==='div0'?'You cannot divide by 0.':e.message}</p>`;nb.disabled=true;tree=null;return}lines=[];lines.push(line());show()};
+ $('form',el).onsubmit=e=>{e.preventDefault();load(inp.value)};
+ nb.onclick=()=>{if(!tree||tree.t==='num')return;xCollapse(xNext(tree).ok[0].n);lines.push(line());show()};
+ $('.exs',el).onclick=()=>{ix=(ix+1)%EX.length;inp.value=EX[ix];load(EX[ix])};
+ inp.value=EX[0];load(EX[0])}
+
 /* ---------- wire up ---------- */
 chipPanel($('#pchips'),$('#ppanel'),{
  r1:{label:'Rounding: decimal places',gen:rounding},r2:{label:'Rounding: significant figures',gen:sigfig},hl:{label:'HCF and LCM',gen:hcflcm},
  eq:{label:'Equivalent fractions',gen:equiv},si:{label:'Simplifying',gen:simplify},cd:{label:'Lowest common denominator',gen:lcd},
  cp:{label:'Which is bigger?',gen:compare},or:{label:'Ordering',gen:order},as:{label:'Adding and subtracting',gen:addsub()}});
-areaModel($('#area'));comparer($('#cmp'));wall($('#wall'));
+areaModel($('#area'));divModel($('#div'));bidmasStep($('#bid'));comparer($('#cmp'));wall($('#wall'));
 quiz($('#quiz'),()=>[rounding,rounding,sigfig,sigfig,simplify,lcd,compare,order,addsub('+'),addsub('+','other'),addsub('−','other')],
  '11 questions, one try each. <b>No calculator!</b>');
 tabs();
@@ -702,11 +909,14 @@ function gameHub(pickEl,panelEl,games){
   let stop=null;
   const home=()=>{if(stop)stop();stop=null;panelEl.hidden=true;panelEl.innerHTML='';pickEl.hidden=false;
     const card=([k,g])=>{const b=GK.best(k);return`<button type="button" class="gcard ${g.cls}" data-k="${k}">${b?`<span class="best">Best ${b}</span>`:''}<div class="emo">${g.emo}</div><b>${g.title}</b><span>${g.desc}</span></button>`};const ent=Object.entries(games);const tops=[...new Set(ent.map(([,g])=>g.topic||''))];pickEl.innerHTML=tops.map(t=>(t?`<h3 class="gfold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>${t}</h3>`:'')+`<div class="gpick">${ent.filter(([,g])=>(g.topic||'')===t).map(card).join('')}</div>`).join('')};
-  pickEl.onclick=e=>{const c=e.target.closest('.gcard');if(!c)return;const k=c.dataset.k,g=games[k];pickEl.hidden=true;panelEl.hidden=false;
+  const open=k=>{const g=games[k];if(!g)return;if(stop)stop();stop=null;pickEl.hidden=true;panelEl.hidden=false;
     panelEl.innerHTML='<button type="button" class="backbtn">← All games</button><div class="gbody"></div>';$('.backbtn',panelEl).onclick=home;
     stop=g.run($('.gbody',panelEl),k)||null;panelEl.scrollIntoView({block:'start'})};
-  addEventListener('hashchange',()=>{if(stop)home()});
+  pickEl.onclick=e=>{const c=e.target.closest('.gcard');if(c)open(c.dataset.k)};
+  let want=null;
+  addEventListener('hashchange',()=>{if(stop)home();if(want&&location.hash==='#games'){const k=want;want=null;open(k)}});
   home();
+  return{games,open,later(k){if(location.hash==='#games')open(k);else want=k}};
 }
 
 const fracTxt=(n,d)=>{const[a,b]=simp(n,d);return b===1?String(a):`${a}/${b}`};
@@ -973,9 +1183,9 @@ function frogJumps(root,key){
 }
 
 /* ================= CHOCOLATE BAR SHARE ================= */
-/* Multiplying fractions with the area model. L1 cut & count, L2 choose the grid, L3 unwrap the answer. Add a cross-cancelling level later. */
+/* Multiplying fractions with the area model. L1 cut & count, L2 choose the grid, L3 unwrap the answer, L4 no picture: type it, L5 big numbers: simplify first. */
 function chocBar(root,key){
-  const LV=[null,{need:4},{need:4},{need:99}];
+  const LV=[null,{need:4},{need:4},{need:4},{need:4},{need:99}];
   root.innerHTML=`<div class="stage cb"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
    <div class="cbq" aria-live="polite"></div><div class="cbbar"></div><div class="cbmsg" aria-live="polite"></div></div>`;
   const stage=$('.stage',root),qEl=$('.cbq',root),barEl=$('.cbbar',root),msg=$('.cbmsg',root);
@@ -1023,7 +1233,7 @@ function chocBar(root,key){
         else{bt.classList.add('wrong');lives--;hud();stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.innerHTML=`Those pieces don't fit. You need ${b} columns and ${d} rows: ${b} × ${d} = <b>${b*d}</b> pieces.`;if(lives<=0)return nextBtn(true)}
         phase='show';for(let k=0;k<a;k++)cols.add(k);for(let r=0;r<c;r++)rows.add(r);drawBar();later(askWhole,700,timers)});
       drawBar()}
-    else{phase='wrap';const{a,b,c,d,n,m}=q,[sn,sd]=simp(n,m);
+    else if(level===3){phase='wrap';const{a,b,c,d,n,m}=q,[sn,sd]=simp(n,m);
       const opts=[{n:sn,d:sd,ok:true}];const add=(x,y)=>{if(x<1||y<1)return;const[p,r]=simp(x,y);if(p*sd===sn*r)return;if(opts.some(o=>o.n===x&&o.d===y))return;opts.push({n:x,d:y,ok:false})};
       add(a+c,b+d);add(a*d,b*c);add(n,b+d);add(a*c,b*d+1);if(gcd(n,m)>1)add(n/gcd(n,m),m);add(c*b,a*d);
       const ch=shuffle(opts.slice(0,4));
@@ -1034,7 +1244,21 @@ function chocBar(root,key){
         const line=`${F(a,b)} × ${F(c,d)} = ${fr(n,m)}${sd!==m?` = ${F(sn,sd)}`:''}`;
         if(o.ok){good++;const p=15;score+=p;toast(stage,`Delicious! +${p}`,'#92400e');msg.innerHTML=`${line}<div class="small">The friend gets ${n} of the ${m} pieces.</div>`}
         else{lives--;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.innerHTML=`Not that one! ${line}<div class="small">Top × top = ${n}, bottom × bottom = ${m}${sd!==m?`, then simplify (÷ ${m/sd})`:''}.</div>`}
-        hud();nextBtn(lives<=0)})}}
+        hud();nextBtn(lives<=0)})}
+    else{phase='calc';barEl.innerHTML='';let a,b,c,d;
+      if(level===4){do{b=rnd(2,10);d=rnd(2,10);a=rnd(1,b-1);c=rnd(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1)}
+      else{do{b=rnd(5,18);d=rnd(5,18);a=rnd(3,b-1);c=rnd(3,d-1)}while(gcd(a,b)>1||gcd(c,d)>1||gcd(a,d)<2||gcd(c,b)<2||a*c<20)}
+      q={a,b,c,d,n:a*c,m:b*d};const[sn,sd]=simp(q.n,q.m),g1=gcd(a,d),g2=gcd(c,b);
+      qEl.innerHTML=`<div class="big">${F(a,b)} × ${F(c,d)} = ?</div><div class="small">${level===4?'No picture this time: just calculate!':'Big numbers: simplify first!'} Write it in simplest form.</div><form class="ans cbans"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 3/10" aria-label="Your answer"><button class="btn done">Check</button></form>`;
+      const inp=$('input',qEl);inp.focus({preventScroll:true});
+      const chk=fracCheck([sn,sd],f=>f[0]*(b+d)===(a+c)*f[1]?'Did you add? Multiply top × top and bottom × bottom.':'');
+      $('form',qEl).onsubmit=e=>{e.preventDefault();if(inp.disabled||!inp.value.trim())return;const r=chk(inp.value);
+        if(r.bad||r.near){msg.innerHTML=r.msg;return}inp.disabled=true;$('form button',qEl).disabled=true;
+        const line=g1>1||g2>1?`${F(a,b)} × ${F(c,d)} = ${F(a/g1,b/g2)} × ${F(c/g2,d/g1)} = ${F(sn,sd)} <div class="small">Simplify first: ${g1>1?`${a} and ${d} share ${g1}`:''}${g1>1&&g2>1?', ':''}${g2>1?`${c} and ${b} share ${g2}`:''}.</div>`
+          :`${F(a,b)} × ${F(c,d)} = ${fr(q.n,q.m)}${sd!==q.m?` = ${F(sn,sd)}`:''}<div class="small">Top × top, bottom × bottom${sd!==q.m?', then simplify':''}.</div>`;
+        if(r.ok){good++;const p=10+5*level;score+=p;toast(stage,`Delicious! +${p}`,'#92400e');msg.innerHTML='✓ '+line}
+        else{lives--;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.innerHTML=`Not quite! ${line}`}
+        hud();nextBtn(lives<=0)}}}
   function askWhole(){phase='ask';drawBar();const{a,b,c,d,n,m}=q;
     const right={n,d:m};const opts=[{...right,ok:true}];const add=(x,y)=>{if(x<1||y<1||x*m===n*y)return;if(opts.some(o=>o.n===x&&o.d===y))return;opts.push({n:x,d:y,ok:false})};
     add(c,d);add(n,a*d);add(a+c,b+d);add(n,b+d);add(a,b);
@@ -1056,25 +1280,261 @@ function chocBar(root,key){
       if(ok){const p=5*level;score+=p;toast(stage,`Bonus +${p}`,'#ca8a04');hud()}
       $('.cbbonus',msg).insertAdjacentHTML('beforeend',`<div class="small">${simpler?`${fr(n,m)} = ${sd===1?`<b>${sn}</b>`:fr(sn,sd)} (÷ ${g})`:`${fr(n,m)} is already simplest: the HCF of ${n} and ${m} is 1.`}</div>`);
       nextBtn(false)})}
-  function nextBtn(over){if(!over&&good>=LV[level].need&&level<LV.length-1){level++;good=0;later(()=>toast(stage,`Level ${level}!${level===2?' Choose how to cut the bar':' Unwrap the answer'}`,'#92400e'),600,timers)}
+  function nextBtn(over){if(!over&&good>=LV[level].need&&level<LV.length-1){level++;good=0;later(()=>toast(stage,`Level ${level}! ${['','','Choose how to cut the bar','Unwrap the answer','No picture: just calculate!','Big numbers: simplify first!'][level]}`,'#92400e'),600,timers)}
     msg.insertAdjacentHTML('beforeend',`<div class="nx"><button type="button" class="btn nextb">${over?'See my score':'Next bar →'}</button></div>`);const nb=$('.nextb',msg);nb.focus({preventScroll:true});nb.onclick=()=>over?end():(hud(),newRound())}
   function start(){lives=3;score=0;level=1;good=0;run=true;hud();newRound()}
-  function end(){run=false;const b=GK.best(key,score);overlay(stage,`<div class="emo">🍫</div><h2>Out of hearts!</h2><p>Score <b>${score}</b> · Best ${b}</p><p class="small">Tip: the bar is cut into bottom × bottom pieces, and the friend gets top × top of them.</p><p class="small">🚧 New levels coming soon!</p>`,'Play again',start)}
+  function end(){run=false;const b=GK.best(key,score);overlay(stage,`<div class="emo">🍫</div><h2>Out of hearts!</h2><p>Score <b>${score}</b> · Best ${b}</p><p class="small">Tip: the bar is cut into bottom × bottom pieces, and the friend gets top × top of them.</p>`,'Play again',start)}
   lives=3;score=0;level=1;good=0;hud();q={a:2,b:3,c:3,d:4};phase='grid';cols=new Set();rows=new Set();drawBar();
-  overlay(stage,`<div class="emo">🍫</div><h2>Chocolate Bar Share</h2><p>You get part of a chocolate bar, and your friend wants part of <b>your</b> piece.</p><p>How much of the <b>whole</b> bar does your friend get?</p><p class="small">🚧 New levels coming soon!</p>`,'Start',start);
+  overlay(stage,`<div class="emo">🍫</div><h2>Chocolate Bar Share</h2><p>You get part of a chocolate bar, and your friend wants part of <b>your</b> piece.</p><p>How much of the <b>whole</b> bar does your friend get?</p><p class="small">From level 4 there is no picture: just calculate!</p>`,'Start',start);
   return()=>{run=false;timers.forEach(clearTimeout)};
 }
 
-gameHub($('#gpick'),$('#gpanel'),{
-  cb:{topic:'Fractions',title:'Chocolate Bar Share',emo:'🍫',desc:'Share a bar: how much of the whole does your friend get?',cls:'g-orange',run:chocBar},
-  fj:{topic:'Fractions',title:'Frog Jumps',emo:'🐸',desc:'Fraction jumps: find the lily pad where the frog lands.',cls:'g-green',run:frogJumps},
+/* ================= FLIP FACTORY ================= */
+/* Pairs ride the belt into a machine that can only multiply. ÷ pair: flip the SECOND number. × pair: flip nothing. */
+function flipFactory(root,key){
+  const SPEED=[0,40,48,56,64,72,82],LVTXT={2:'Whole numbers too!',3:'Bigger fractions!',4:'Negative numbers: the sign stays!',5:'Faster!',6:'Top speed!'};
+  root.innerHTML=`<div class="stage fl"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
+   <p class="flrule"><b>÷</b> flip the <b>second</b> number · <b>×</b> flip <b>nothing</b></p>
+   <div class="belt"><div class="track"></div><div class="mach" aria-hidden="true"><span>⚙️</span><small>×</small></div></div>
+   <div class="flmsg" aria-live="polite">Tap a number to flip it. Tap again to flip it back.</div></div>`;
+  const stage=$('.stage',root),belt=$('.belt',root),track=$('.track',root),msg=$('.flmsg',root);
+  let lives,score,level,good,items=[],run=false,stop=null,timers=[];
+  const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
+  const flipQ=x=>{let n=x.d,d=x.n;if(d<0){n=-n;d=-d}return{n,d}};
+  const num=x=>(x.n<0?MINUS:'')+(x.d===1?`<b>${Math.abs(x.n)}</b>`:fr(Math.abs(x.n),x.d));
+  function make(){const L=level,op=Math.random()<.5?'×':'÷';
+    const pf=()=>{let d,n;do{d=pick(L<3?[2,3,4,5,6,8]:[2,3,4,5,6,7,8,9,10,12]);n=L<3?rnd(1,d-1):rnd(1,d+5)}while(n===d||gcd(n,d)>1);return{n,d}};
+    let A=pf(),B=pf();if(L>=2&&Math.random()<.35){const w={n:rnd(2,9),d:1};Math.random()<.5?A=w:B=w}
+    if(L>=4){if(Math.random()<.45)A={n:-A.n,d:A.d};if(Math.random()<.45)B={n:-B.n,d:B.d}}
+    return{A,B,op,fa:false,fb:false,x:0,done:false}}
+  function draw(it){const[ba,bb]=$$('.blk',it.el);ba.innerHTML=num(it.fa?flipQ(it.A):it.A);bb.innerHTML=num(it.fb?flipQ(it.B):it.B);ba.classList.toggle('flp',it.fa);bb.classList.toggle('flp',it.fb)}
+  function spawn(){const it=make(),el=document.createElement('div');el.className='pair';
+    el.innerHTML=`<button type="button" class="blk" data-s="a"></button><span class="pop">${it.op}</span><button type="button" class="blk" data-s="b"></button>`;
+    it.el=el;track.appendChild(el);draw(it);it.w=el.offsetWidth;it.x=-it.w;el.style.transform=`translateX(${it.x}px)`;items.push(it);
+    $$('.blk',el).forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(!run||it.done)return;const s=b.dataset.s;it['f'+s]=!it['f'+s];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');draw(it)})}
+  function judge(it){it.done=true;const A=num(it.A),B=num(it.B),Bf=num(flipQ(it.B));
+    const ok=it.op==='÷'?(it.fb&&!it.fa):(!it.fa&&!it.fb);it.el.classList.add(ok?'okp':'badp');
+    if(ok){good++;const p=5+5*level;score+=p;toast(stage,`+${p}`,'#4ade80');
+      msg.className='flmsg good';msg.innerHTML=it.op==='÷'?`✓ ${A} ÷ ${B} = ${A} × ${Bf}`:`✓ ${A} × ${B}: nothing to flip.`;
+      if(good%8===0&&level<6){level++;toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc')}}
+    else{lives--;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='flmsg bad';
+      msg.innerHTML=it.op==='×'?`✗ <b>×</b>: no flipping! ${A} × ${B} stays as it is.`
+        :it.fa?`✗ Keep the <b>first</b> number. Flip only the second: ${A} ÷ ${B} = ${A} × ${Bf}`
+        :`✗ <b>÷</b>: flip the second number! ${A} ÷ ${B} = ${A} × ${Bf}`}
+    hud();if(lives<=0){run=false;later(end,900,timers)}}
+  function tick(dt){if(!run)return;const W=belt.clientWidth,MX=W-58,v=SPEED[level]*Math.max(1,W/400);
+    const last=items[items.length-1];if(!last||last.x>22)spawn();
+    for(const it of items){it.x+=v*dt;it.el.style.transform=`translateX(${it.x}px)`;if(!it.done&&it.x+it.w>MX+8)judge(it);if(it.x>W+4){it.el.remove();it.gone=true}}
+    items=items.filter(it=>!it.gone)}
+  function clear(){items.forEach(it=>it.el.remove());items=[]}
+  function start(){clear();lives=3;score=0;level=1;good=0;run=true;hud();msg.className='flmsg';msg.innerHTML='Tap a number to flip it. Tap again to flip it back.';stop&&stop();stop=loop(tick)}
+  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">🏭</div><h2>Factory closed!</h2><p>You sent <b>${good}</b> pairs through. Score <b>${score}</b> · Best ${b}</p><p class="small">÷ → keep, flip, multiply. × → just multiply.</p>`,'Play again',start)}
+  lives=3;score=0;level=1;good=0;hud();
+  overlay(stage,`<div class="emo">🏭</div><h2>Flip Factory</h2><p>Number pairs ride to a machine that can only <b>multiply</b>.</p><ul><li><b>÷</b> pair: flip the <b>second</b> number (keep, flip, multiply).</li><li><b>×</b> pair: don't flip anything!</li></ul><p>Tap a number to flip it before it reaches the machine.</p>`,'Start the belt',start);
+  return()=>{run=false;stop&&stop();timers.forEach(clearTimeout);clear()};
+}
+
+/* ================= RECIPE RESCUE ================= */
+/* "of" means ×: scale a cake recipe. L1 unit-fraction cakes (with hint), L2 any fraction, L3 more than one cake, L4 cupcakes: how many fit (÷). */
+function recipeRescue(root,key){
+  const FACES=['🧑','👧','👦','👩','👵','👴','🧔','🐻','🐰','🦊'],ORD={1:[[1,2],[1,3],[1,4]],2:[[2,3],[3,4],[2,5],[3,5],[5,6],[3,8]],3:[[3,2],[5,4],[4,3],[2,1],[3,1],[5,2]]};
+  const CUPS=[[1,2],[1,3],[2,3],[1,4],[3,4],[3,8],[5,8],[5,6],[1,6]],ING={flour:['🌾','Flour','cup'],sugar:['🍬','Sugar','cup'],milk:['🥛','Milk','cup'],butter:['🧈','Butter','g'],eggs:['🥚','Eggs','']};
+  root.innerHTML=`<div class="stage light rr"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
+   <div class="rrc"><div class="face"></div><div style="flex:1"><div class="bubble"></div><div class="pat"><i></i></div></div></div>
+   <div class="rrcard"></div><div class="rrmsg" aria-live="polite"></div></div>`;
+  const stage=$('.stage',root),card=$('.rrcard',root),msg=$('.rrmsg',root);
+  let lives,coins,served,level,order,rows,cur,pat,PT,busy,run=false,stop=null,timers=[];
+  const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`🪙 ${coins}`;$('.lv',root).textContent=`Level ${level}`};
+  const amt=(n,d,u)=>(d===1?`<b>${n}</b>`:fr(n,d))+(u==='cup'?` cup${n>d?'s':''}`:u==='g'?' g':'');
+  const parseMix=s=>{s=String(s).trim().replace(/[−–]/g,'-');const m=s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);if(m&&+m[3])return[+m[1]*+m[3]+ +m[2],+m[3]];return parseFrac(s)};
+  const cups=(n,d)=>{const v=n/d,k=Math.max(1,Math.ceil(v-1e-9));let s='';for(let i=0;i<k;i++){const f=Math.min(1,v-i),h=34*f;
+    s+=`<svg viewBox="0 0 34 44" width="30" height="40" aria-hidden="true"><path d="M3 4 L31 4 L28 42 L6 42 Z" fill="#fff" stroke="#64748b" stroke-width="2"/><clipPath id="cl${i}"><path d="M3 4 L31 4 L28 42 L6 42 Z"/></clipPath><rect x="0" y="${42-h}" width="34" height="${h}" fill="#fcd34d" clip-path="url(#cl${i})"/></svg>`}return s};
+  function newOrder(){busy=false;msg.innerHTML='';const face=pick(FACES);$('.face',root).textContent=face;
+    if(level>=4){/* cupcakes: how many fit? */
+      const qs=[];const used=new Set();
+      while(qs.length<2){const t=pick(['cream','flour','jam']);if(used.has(t))continue;used.add(t);
+        let c,d,k,hn,hd;do{[c,d]=pick([[1,4],[1,6],[1,8],[1,3],[1,12],[3,8],[2,9],[3,4],[2,3]]);k=rnd(2,9);[hn,hd]=simp(k*c,d)}while(hd===1&&t!=='flour'||hn>4*hd);
+        const what=t==='cream'?['🍦','cream','cupcake','top']:t==='jam'?['🍓','jam','tart','fill']:['🌾','flour','batch of cookies','make'];
+        qs.push({kind:'div',icon:what[0],have:[hn,hd],need:[c,d],ans:[k,1],
+          label:`You have ${amt(hn,hd,'cup')} of ${what[1]}. Each ${what[2]} needs ${amt(c,d,'cup')}.`,ask:`How many ${what[2]==='batch of cookies'?'batches':what[2]+'s'} can you ${what[3]}?`})}
+      order={div:true};rows=qs;$('.bubble',root).innerHTML=`Cupcake rush! How many can you make?`}
+    else{const[on,od]=pick(ORD[level]),n=level===1?2:3,list=[pick(['flour','sugar','milk'])];
+      for(const nm of shuffle(['flour','sugar','milk','butter','eggs']))if(list.length<n&&!list.includes(nm))list.push(nm);
+      rows=list.map(nm=>{const[icon,name,u]=ING[nm];let n0,d0;
+        if(nm==='eggs'){const opts=[];for(let e=2;e<=12;e++)if(e*on%od===0&&e*on/od>=1&&e*on/od<=12)opts.push(e);if(!opts.length)return null;n0=pick(opts);d0=1}
+        else if(nm==='butter'){const opts=[100,120,150,160,180,200,240,250,300].filter(g=>g*on%od===0);n0=pick(opts);d0=1}
+        else{do{[n0,d0]=pick(CUPS)}while(level===1&&n0*on>=d0*od*2)}
+        return{kind:'mul',icon,name,u,n0,d0,ans:simp(n0*on,d0*od)}}).filter(Boolean);
+      order={on,od};const cake=od===1?`${on} whole cakes`:on>od?`${fr(on,od)} of the recipe: that's ${Math.floor(on/od)} and ${fr(on%od,od)} cakes`:`${fr(on,od)} of a cake`;
+      $('.bubble',root).innerHTML=pick(['I would like ','Can I have ','Please make me '])+cake+'!'}
+    cur=0;PT=rows.length*(level===1?24:level===2?20:18);pat=PT;drawCard()}
+  function drawCard(){const o=order;
+    card.innerHTML=(o.div?'<div class="rrh">🧁 Cupcake kitchen</div>':`<div class="rrh">📖 Recipe for <b>1</b> cake → you need ${o.od===1?`<b>${o.on}</b> cakes`:`<b>${fr(o.on,o.od)}</b>`}</div>`)+rows.map((r,i)=>{
+      const head=r.kind==='div'?`<div class="rrl">${r.icon} ${r.label}<br><b>${r.ask}</b></div>`:`<div class="rrl">${r.icon} ${r.name}: ${amt(r.n0,r.d0,r.u)}${level===1&&i===cur&&!r.done?`<span class="rrhint">${fr(o.on,o.od)} of ${amt(r.n0,r.d0,r.u)} = ${fr(o.on,o.od)} × ${amt(r.n0,r.d0,'')}</span>`:''}</div>`;
+      const res=r.done?`<div class="rrres ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'} ${amt(r.ans[0],r.ans[1],r.u||'')}${r.u==='cup'?`<span class="cups">${cups(...r.ans)}</span>`:r.name==='Eggs'&&r.ans[1]===1?` ${'🥚'.repeat(r.ans[0])}`:''}</div>`
+        :i===cur?`<form class="ans rrf"><input autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="${r.kind==='div'?'how many?':r.u==='cup'?'cups, e.g. 1/2':r.u==='g'?'grams':'how many?'}" aria-label="Your answer"><button class="btn">✓</button></form>`:'<div class="rrres wait">…</div>';
+      return`<div class="rrrow ${i===cur&&!r.done?'on':''}">${head}${res}</div>`}).join('');
+    const f=$('.rrf',card);if(f){const inp=$('input',f);if(run)inp.focus({preventScroll:true});f.onsubmit=e=>{e.preventDefault();answer(inp.value)}}}
+  function answer(v){if(busy||!run)return;const r=rows[cur],o=order,[an,ad]=r.ans,f=parseMix(v);
+    if(!f){msg.className='rrmsg warn';msg.innerHTML=r.kind==='div'||r.u!=='cup'?'Type a number.':'Type a fraction like 3/8 (or 1 1/2).';return}
+    const same=f[0]*ad===an*f[1];
+    if(same&&r.u==='cup'&&!/\s/.test(v.trim())&&gcd(f[0],f[1])!==1){msg.className='rrmsg warn';msg.innerHTML='Right amount! Now simplify it.';return}
+    r.done=true;r.ok=same;let work;
+    if(r.kind==='div')work=`${fr(...r.have)} ÷ ${fr(...r.need)} = ${fr(...r.have)} × ${fr(r.need[1],r.need[0])} = <b>${an}</b>`;
+    else work=`${fr(o.on,o.od)} × ${amt(r.n0,r.d0,'')} = ${fr(o.on*r.n0,o.od*r.d0)}${an!==o.on*r.n0?` = ${amt(an,ad,'')}`:''}`;
+    if(same){const p=5*level;coins+=p;toast(stage,`+${p} 🪙`,'#16a34a');msg.className='rrmsg good';msg.innerHTML='✓ '+work}
+    else{lives--;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);const fv=f[0]/f[1];let why='';
+      if(r.kind==='div'){if(Math.abs(fv-r.have[0]*r.need[0]/(r.have[1]*r.need[1]))<1e-9)why='That is ×. How many groups fit? Use ÷. ';}
+      else if(Math.abs(fv-(o.on/o.od+r.n0/r.d0))<1e-9)why='You added! “Of” means ×. ';
+      else if(r.d0>1&&Math.abs(fv-o.on*r.n0/r.d0)<1e-9)why='Multiply the bottoms too. ';
+      msg.className='rrmsg bad';msg.innerHTML=`✗ ${why}${work}`}
+    hud();if(lives<=0){run=false;drawCard();return later(end,2200,timers)}
+    cur++;if(cur<rows.length){drawCard();return}
+    busy=true;drawCard();const all=rows.every(x=>x.ok);
+    if(all){served++;const tip=Math.round(10*pat/PT);coins+=10+tip;$('.face',root).textContent='😋';$('.bubble',root).innerHTML=o.div?`Perfect! <span class="small">(+${10+tip} 🪙)</span>`:`Perfect cake! <span class="small">(+10 🪙, tip ${tip})</span>`;toast(stage,'🎂 +'+(10+tip),'#16a34a');
+      if(served%3===0&&level<4){level++;later(()=>toast(stage,level===2?'Level 2: any fraction!':level===3?'Level 3: more than one cake!':'Level 4: cupcakes ÷!','#be185d'),700,timers)}}
+    else{$('.face',root).textContent='😕';$('.bubble',root).innerHTML='Hmm, something tastes wrong…'}
+    hud();nextBtn()}
+  function nextBtn(){msg.insertAdjacentHTML('beforeend',`<div class="nx"><button type="button" class="btn nextb">Next customer →</button></div>`);const nb=$('.nextb',msg);nb.focus({preventScroll:true});nb.onclick=()=>{$('.face',root).textContent='';newOrder()}}
+  function tick(dt){if(!run||busy)return;pat-=dt;const f=Math.max(0,pat/PT),bar=$('.pat i',root);bar.style.width=f*100+'%';bar.style.background=f<.3?'#ef4444':f<.6?'#f59e0b':'#22c55e';
+    if(pat<=0){busy=true;lives--;hud();$('.face',root).textContent='😤';$('.bubble',root).innerHTML='Too slow, I\'m leaving!';$('.rrf',card)&&$('.rrf',card).remove();
+      if(lives<=0){run=false;return later(end,1800,timers)}nextBtn()}}
+  function start(){lives=3;coins=0;served=0;level=1;run=true;hud();newOrder();stop&&stop();stop=loop(tick)}
+  function end(){run=false;stop&&stop();const b=GK.best(key,coins);overlay(stage,`<div class="emo">🎂</div><h2>Kitchen closed!</h2><p>You served <b>${served}</b> happy customers and earned <b>${coins}</b> 🪙 · Best ${b}</p><p class="small">Tip: ${fr(2,3)} of ${fr(3,4)} cup = ${fr(2,3)} × ${fr(3,4)} = ${fr(1,2)} cup.</p>`,'Open again',start)}
+  lives=3;coins=0;level=1;hud();
+  overlay(stage,`<div class="emo">🎂</div><h2>Recipe Rescue</h2><p>The recipe makes <b>1</b> cake, but customers want other amounts.</p><p>Work out each ingredient. <b>“Of” means ×</b>: ${fr(1,2)} of ${fr(3,4)} cup = ${fr(1,2)} × ${fr(3,4)}.</p><p class="small">Type fractions like 3/8. Later: more than one cake, then cupcakes!</p>`,'Open the kitchen',start);
+  return()=>{run=false;stop&&stop();timers.forEach(clearTimeout)};
+}
+
+/* ================= CANCEL CRUSH ================= */
+/* Cross-simplifying: tap a top number and a bottom number that share a factor. Press Multiply only when nothing is left to cancel. */
+function cancelCrush(root,key){
+  const COLS=['#e11d48','#2563eb','#16a34a','#9333ea','#ea580c','#0891b2'],LVTXT={2:'Two pairs to find!',3:'Whole numbers and bigger numbers!',4:'Three fractions!',5:'Master level!'};
+  root.innerHTML=`<div class="stage cc"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div><div class="tbar"><i></i></div>
+   <p class="ccq">Tap a <b>top</b> and a <b>bottom</b> number that share a factor.</p><div class="ccb"></div>
+   <div class="ccgo"><button type="button" class="btn ccm">Multiply ✓</button></div><div class="ccmsg" aria-live="polite"></div></div>`;
+  const stage=$('.stage',root),board=$('.ccb',root),msg=$('.ccmsg',root),mb=$('.ccm',root);
+  let lives,score,level,solved,cells,sel,pairs,t,T,busy,run=false,stop=null,timers=[],tries;
+  const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
+  const crossPairs=fs=>{let p=0;fs.forEach(([a],i)=>fs.forEach(([,b],j)=>{if(i!==j&&gcd(a,b)>1)p++}));return p};
+  function gen(){const L=level,nf=L>=4&&(L===4||Math.random()<.6)?3:2,MAX=[0,12,20,30,20,36][L];
+    for(let k=0;k<5000;k++){const fs=[];for(let i=0;i<nf;i++){if(L>=3&&i===0&&Math.random()<.3){fs.push([rnd(2,Math.min(MAX,24)),1]);continue}
+        const d=rnd(2,MAX),n=rnd(1,L<3?d-1:MAX);if(n===d||gcd(n,d)>1){fs.push(null);break}fs.push([n,d])}
+      if(fs.includes(null))continue;const p=crossPairs(fs);
+      if(L===1?p===1:L===2?p===2:L===5?p>=3:p>=2)return fs}
+    return[[4,9],[3,8]]}
+  function newQ(){busy=false;sel=null;pairs=0;tries=0;msg.innerHTML='';const fs=gen();
+    cells=[];fs.forEach(([n,d],i)=>{cells.push({f:i,pos:'t',v:n,old:[]});cells.push({f:i,pos:'b',v:d,old:[],whole:d===1})});
+    const P=crossPairs(fs);T=Math.max(10,(8+7*P)*(1-.07*(level-1)));t=T;mb.disabled=false;draw()}
+  function draw(){const nf=cells.length/2;let h='';
+    for(let i=0;i<nf;i++){const top=cells[2*i],bot=cells[2*i+1];
+      const cell=(c,k)=>`<button type="button" class="cn ${c.pos}${sel===c?' sel':''}" data-k="${k}">${c.pos==='t'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}<span class="cur">${c.v}</span>${c.pos==='b'?c.old.map(([v,col])=>`<s style="color:${col}">${v}</s>`).join(''):''}</button>`;
+      h+=(i?'<span class="ccx">×</span>':'')+(bot.whole?`<span class="ccf whole">${cell(top,2*i)}</span>`:`<span class="ccf">${cell(top,2*i)}<i></i>${cell(bot,2*i+1)}</span>`)}
+    board.innerHTML=h;$$('.cn',board).forEach(b=>b.onpointerdown=e=>{e.preventDefault();tap(cells[+b.dataset.k])})}
+  function tap(c){if(busy||!run)return;
+    if(!sel||sel===c||sel.pos===c.pos){sel=sel===c?null:c;draw();return}
+    const top=sel.pos==='t'?sel:c,bot=sel.pos==='b'?sel:c,g=gcd(top.v,bot.v);sel=null;
+    if(g>1){const col=COLS[pairs++%COLS.length];top.old.push([top.v,col]);bot.old.push([bot.v,col]);top.v/=g;bot.v/=g;const p=5*level;score+=p;toast(stage,`÷ ${g}  +${p}`,col);msg.className='ccmsg';msg.innerHTML=''}
+    else{t-=2;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=`${top.v} and ${bot.v} don't share a factor.`}
+    hud();draw()}
+  function left(){const tops=cells.filter(c=>c.pos==='t'),bots=cells.filter(c=>c.pos==='b');for(const a of tops)for(const b of bots)if(gcd(a.v,b.v)>1)return[a.v,b.v];return null}
+  mb.onclick=()=>{if(busy||!run)return;const l=left();
+    if(l){t-=3;tries++;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);msg.className='ccmsg bad';msg.innerHTML=tries>1?`Not yet! ${l[0]} and ${l[1]} share a factor.`:'Not yet! There is still a pair to cancel.';return}
+    busy=true;mb.disabled=true;const T_=cells.filter(c=>c.pos==='t').reduce((m,c)=>m*c.v,1),B_=cells.filter(c=>c.pos==='b').reduce((m,c)=>m*c.v,1);
+    const p=10*level+Math.ceil(t);score+=p;solved++;toast(stage,`Crushed! +${p}`,'#facc15');
+    msg.className='ccmsg good';msg.innerHTML=`= ${B_===1?`<b>${T_}</b>`:fr(T_,B_)} <span class="small">(small numbers: no simplifying at the end!)</span>`;
+    if(solved%5===0&&level<5){level++;later(()=>toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc'),800,timers)}
+    hud();later(newQ,1700,timers)};
+  function tick(dt){if(!run||busy)return;t-=dt;$('.tbar i',root).style.width=Math.max(0,t/T*100)+'%';
+    if(t<=0){busy=true;lives--;hud();stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers);
+      const l=left();msg.className='ccmsg bad';msg.innerHTML=`Time's up!${l?` ${l[0]} and ${l[1]} could still cancel.`:' Everything was cancelled: press Multiply!'}`;
+      if(lives<=0){run=false;return later(end,1600,timers)}later(newQ,2400,timers)}}
+  function start(){lives=3;score=0;level=1;solved=0;run=true;hud();newQ();stop&&stop();stop=loop(tick)}
+  function end(){run=false;stop&&stop();const b=GK.best(key,score);overlay(stage,`<div class="emo">💥</div><h2>Game over</h2><p>You crushed <b>${solved}</b> calculations. Score <b>${score}</b> · Best ${b}</p><p class="small">Tip: look for a top and a bottom in the same times table.</p>`,'Play again',start)}
+  lives=3;score=0;level=1;hud();cells=[{f:0,pos:'t',v:4,old:[]},{f:0,pos:'b',v:9,old:[]},{f:1,pos:'t',v:3,old:[]},{f:1,pos:'b',v:8,old:[]}];sel=null;draw();
+  overlay(stage,`<div class="emo">💥</div><h2>Cancel Crush</h2><p>Make the numbers small <b>before</b> you multiply.</p><p>Tap a <b>top</b> number and a <b>bottom</b> number that share a factor: both are divided. When nothing is left to cancel, press <b>Multiply ✓</b>. Be quick!</p>`,'Start',start);
+  return()=>{run=false;stop&&stop();timers.forEach(clearTimeout)};
+}
+
+/* ================= DEFUSE THE BOMB (BIDMAS) ================= */
+/* Tap the operation to do first, type its result, repeat until one number is left. L1 no brackets, L2 brackets, L3 longer, L4 powers. */
+function bombGame(root,key){
+  const LVTXT={2:'Brackets!',3:'Longer wires!',4:'Powers too!'};
+  root.innerHTML=`<div class="stage bb"><div class="hud"><span class="hs"></span><span class="lvl lv"></span><span class="pts"></span></div>
+   <div class="bbtop"><span class="bomb">💣</span><div class="fuse"><i></i></div><span class="clock">0</span></div>
+   <div class="bbleg"><span class="tg-b">B</span><span class="tg-i">I</span><span class="tg-m">DM</span><span class="tg-a">AS</span></div>
+   <div class="bbhist"></div><div class="bbx"></div>
+   <form class="bbin" hidden><span class="bbq"></span><span>=</span><input inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn">✓</button></form>
+   <div class="bbmsg" aria-live="polite"></div></div>`;
+  const stage=$('.stage',root),xEl=$('.bbx',root),hist=$('.bbhist',root),form=$('.bbin',root),inp=$('input',form),msg=$('.bbmsg',root);
+  let lives,score,level,defused,tree,sel,lines,t,T,busy,run=false,stop=null,timers=[];
+  const hud=()=>{$('.hs',root).textContent=hearts(lives);$('.pts',root).textContent=`⭐ ${score}`;$('.lv',root).textContent=`Level ${level}`};
+  function gen(L){const MAXV=L<3?60:100;
+    const shape=k=>{if(!k)return xNum(1);const lk=rnd(0,k-1);return xOp(pick(['+','−','×','÷']),shape(lk),shape(k-1-lk))};
+    const fill=n=>{if(n.t==='num'){n.v=Q(rnd(1,L<2?10:12));return n.v.n}
+      if(n.t==='pow'){if(n.c.t==='num'){n.c.v=Q(rnd(2,L<4?5:9));return n.c.v.n**n.e}const v=fill(n.c);return v===null||v<2||v>10?null:v**n.e}
+      const a=fill(n.l);if(a===null)return null;let b;
+      if(n.r.t==='num'){if(n.o==='÷'){const ds=[];for(let x=2;x<=12;x++)if(a%x===0)ds.push(x);if(!ds.length)return null;b=pick(ds)}
+        else if(n.o==='×'){const hi=Math.min(12,Math.floor(MAXV/Math.max(a,1)));if(hi<2)return null;b=rnd(2,hi)}
+        else if(n.o==='−'){if(a<2)return null;b=rnd(1,Math.min(a-1,20))}else b=rnd(1,20);n.r.v=Q(b)}
+      else{b=fill(n.r);if(b===null)return null;if(n.o==='÷'&&(b<2||a%b))return null;if(n.o==='−'&&a<b)return null;if(n.o==='×'&&b<2)return null}
+      const v=n.o==='+'?a+b:n.o==='−'?a-b:n.o==='×'?a*b:a/b;return v>MAXV?null:v};
+    for(let k=0;k<4000;k++){const ops=L===1?2:L===2?pick([2,3]):L===3?3:pick([2,3]);let t=shape(ops);
+      if(L===4){const spots=[];const go=(n,p,s)=>{if(n.t==='num'||(n.t==='op'&&n.l.t==='num'&&n.r.t==='num'&&Math.random()<.3))spots.push([n,p,s]);if(n.t==='op'){go(n.l,n,'l');go(n.r,n,'r')}};go(t,null,'');
+        const[n,p,s]=pick(spots),pw=xPow(n,2);if(!p)t=pw;else p[s]=pw}
+      if(fill(t)===null)continue;xMarkPar(t);let par=false,mix=0,pw=false;
+      const go=n=>{if(n.t==='op'){if(n.par)par=true;mix|=PREC[n.o];go(n.l);go(n.r)}else if(n.t==='pow'){pw=true;go(n.c)}};go(t);
+      if(L===1&&par)continue;if(L===2&&!par)continue;if(L>=3&&mix!==3)continue;if(L===4&&!pw)continue;
+      if(L===1){/* make sure the order matters */let toks=[];const fl=n=>{if(n.t==='num')toks.push(n.v.n);else{fl(n.l);toks.push(n.o);fl(n.r)}};fl(t);
+        let v=toks[0];for(let i=1;i<toks.length;i+=2){const o=toks[i],b=toks[i+1];v=o==='+'?v+b:o==='−'?v-b:o==='×'?v*b:v/b}if(v===xVal(t).n)continue}
+      return t}
+    return xMarkPar(xOp('+',xNum(2),xOp('×',xNum(3),xNum(4))))}
+  const count=n=>n.t==='num'?0:n.t==='pow'?1+count(n.c):1+count(n.l)+count(n.r);
+  function newBomb(){busy=false;sel=null;lines=[];tree=gen(level);T=count(tree)*[0,10,9,8,8][level]+4;t=T;$('.bomb',root).textContent='💣';
+    msg.className='bbmsg';msg.innerHTML='Tap the operation you do <b>first</b>.';render()}
+  function render(){hist.innerHTML=lines.slice(-3).map(l=>`<div>${l}</div>`).join('');
+    xEl.innerHTML=xHtml(tree,{tap:!sel&&!busy,hi:sel,hc:'xsel'});form.hidden=!sel;
+    if(sel){const n=sel;$('.bbq',form).innerHTML=n.t==='pow'?`${n.c.v.n}<sup>${n.e}</sup>`:`${qHtml(n.l.v)} ${n.o} ${qHtml(n.r.v)}`;inp.value='';inp.focus({preventScroll:true})}
+    $$('.xo',xEl).forEach(b=>b.onclick=()=>tapOp(xFind(tree,+b.dataset.id),b))}
+  function penalty(s){t-=s;stage.classList.add('shake');later(()=>stage.classList.remove('shake'),300,timers)}
+  function tapOp(n,btn){if(busy||!run||sel)return;
+    if(xNext(tree).ok.some(x=>x.n===n)){sel=n;msg.className='bbmsg';msg.innerHTML='Now type the answer.';render();return}
+    btn.classList.add('nope');penalty(3);msg.className='bbmsg bad';msg.innerHTML=`✗ ${xWhy(tree,n)} <span class="small">(−3 s)</span>`}
+  form.onsubmit=e=>{e.preventDefault();if(busy||!run||!sel)return;const v=parseNum(inp.value);if(v===null){msg.className='bbmsg warn';msg.innerHTML='Type a whole number.';return}
+    const right=xVal(sel).n;if(v!==right){penalty(3);inp.value='';msg.className='bbmsg bad';msg.innerHTML=`✗ Check it again. <span class="small">(−3 s)</span>`;return}
+    lines.push(xHtml(tree,{hi:sel,hc:'xdone'}));xCollapse(sel);sel=null;score+=5*level;hud();
+    if(tree.t==='num'){busy=true;defused++;const bonus=Math.ceil(t);score+=bonus;hud();$('.bomb',root).textContent='✅';toast(stage,`Defused! +${bonus}`,'#4ade80');
+      msg.className='bbmsg good';msg.innerHTML=`✓ The answer is <b>${tree.v.n}</b>.`;render();
+      if(defused%4===0&&level<4){level++;later(()=>toast(stage,`Level ${level}! ${LVTXT[level]}`,'#a5f3fc'),900,timers)}later(newBomb,1800,timers);return}
+    msg.className='bbmsg';msg.innerHTML='✓ What next?';render()};
+  function boom(){busy=true;sel=null;lives--;hud();$('.bomb',root).textContent='💥';stage.classList.add('boom');later(()=>stage.classList.remove('boom'),600,timers);
+    while(tree.t!=='num'){const n=xNext(tree).ok[0].n;lines.push(xHtml(tree,{hi:n,hc:'xdone'}));xCollapse(n)}
+    hist.innerHTML=lines.map(l=>`<div>${l}</div>`).join('');xEl.innerHTML=xHtml(tree);form.hidden=true;
+    msg.className='bbmsg bad';msg.innerHTML='BOOM! Here are the steps.';
+    if(lives<=0){run=false;return later(end,2600,timers)}
+    msg.insertAdjacentHTML('beforeend',`<div class="nx"><button type="button" class="btn nextb">Next bomb →</button></div>`);const nb=$('.nextb',msg);nb.focus({preventScroll:true});nb.onclick=newBomb}
+  function tick(dt){if(!run||busy)return;t-=dt;const f=Math.max(0,t/T);$('.fuse i',root).style.width=f*100+'%';$('.fuse i',root).style.background=f<.3?'#ef4444':'#f59e0b';$('.clock',root).textContent=Math.max(0,Math.ceil(t));if(t<=0)boom()}
+  function start(){lives=3;score=0;level=1;defused=0;run=true;hud();newBomb();stop&&stop();stop=loop(tick)}
+  function end(){run=false;stop&&stop();form.hidden=true;const b=GK.best(key,score);overlay(stage,`<div class="emo">💣</div><h2>Game over</h2><p>You defused <b>${defused}</b> bombs. Score <b>${score}</b> · Best ${b}</p><p class="small">Brackets → powers → × and ÷ → + and −. Same level: left to right.</p>`,'Play again',start)}
+  lives=3;score=0;level=1;hud();tree=xMarkPar(xOp('+',xNum(2),xOp('×',xNum(3),xNum(4))));sel=null;busy=true;lines=[];render();
+  overlay(stage,`<div class="emo">💣</div><h2>Defuse the Bomb</h2><p>Tap the operation you do <b>first</b>, then type its answer. Keep going until one number is left.</p><p>Wrong order or wrong answer: the fuse burns faster!</p><p class="small">B · I · DM · AS</p>`,'Start',start);
+  return()=>{run=false;stop&&stop();timers.forEach(clearTimeout)};
+}
+
+const GAMES=gameHub($('#gpick'),$('#gpanel'),{
+  bb:{topic:'BIDMAS',title:'Defuse the Bomb',emo:'💣',desc:'Do the operations in the right order before the fuse burns out.',cls:'g-night',run:bombGame},
+  fl:{topic:'Multiplying and dividing fractions',title:'Flip Factory',emo:'🏭',desc:'÷ flip the second number. × flip nothing!',cls:'g-blue',run:flipFactory},
+  rr:{topic:'Multiplying and dividing fractions',title:'Recipe Rescue',emo:'🎂',desc:'“Of” means ×: change the recipe for every customer.',cls:'g-purple',run:recipeRescue},
+  cc:{topic:'Multiplying and dividing fractions',title:'Cancel Crush',emo:'💥',desc:'Cross-simplify fast, then multiply.',cls:'g-red',run:cancelCrush},
+  cb:{topic:'Multiplying and dividing fractions',title:'Chocolate Bar Share',emo:'🍫',desc:'Share a bar: how much of the whole does your friend get?',cls:'g-orange',run:chocBar},
+  fj:{topic:'Multiplying and dividing fractions',title:'Frog Jumps',emo:'🐸',desc:'Fraction jumps: find the lily pad where the frog lands.',cls:'g-green',run:frogJumps},
+  ff:{topic:'Adding and subtracting fractions',title:'Fraction Fill',emo:'🧱',desc:'Drop falling fractions to make exactly 1 whole.',cls:'g-purple',run:fractionFill},
+  pz:{topic:'Adding and subtracting fractions',title:'Pizza Shop',emo:'🍕',desc:'Serve fraction orders fast for big tips.',cls:'g-orange',run:pizzaShop},
   ps:{topic:'Rounding',title:'The Perfect Slice',emo:'🍞',desc:'Cut an even slice, then round the caliper readings.',cls:'g-red',run:perfectSlice},
-  ff:{topic:'Fractions',title:'Fraction Fill',emo:'🧱',desc:'Drop falling fractions to make exactly 1 whole.',cls:'g-purple',run:fractionFill},
-  ld:{topic:'Rounding',title:'Rounding Lander',emo:'🚀',desc:'Land on the right rounded number before the fuel runs out.',cls:'g-night',run:lander},
-  pz:{topic:'Fractions',title:'Pizza Shop',emo:'🍕',desc:'Serve fraction orders fast for big tips.',cls:'g-orange',run:pizzaShop}});
+  ld:{topic:'Rounding',title:'Rounding Lander',emo:'🚀',desc:'Land on the right rounded number before the fuel runs out.',cls:'g-night',run:lander}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Summative test", "date": "S2A Wed 16 Dec · S2B Thu 17 Dec", "short": "16–17 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Fractions: × and ÷", "detail": "Multiplying and dividing fractions, BIDMAS with fractions", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "games": ["bb", "fl", "rr", "cc", "cb", "fj"], "explore": [["ex-area", "×", "Multiplying: area model"], ["ex-div", "÷", "Dividing: how many fit?"], ["ex-bid", "B", "BIDMAS step by step"]], "check": {"name": "Summative test", "date": "S2A Wed 16 Dec · S2B Thu 17 Dec", "short": "16–17 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "Rounding and fractions", "detail": "Rounding, HCF, LCM and fractions", "weeks": [10, 11], "practice": "as", "check": {"name": "Fractions Check", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#w10"};
 const sheetRow=([,,t,id,ans,tag,kind])=>`<div class="sheet${kind==='test'?' testrow':''}"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
@@ -1113,13 +1573,17 @@ function openBlock(i){const b=SITE.blocks[i],c=b.check;const list=weeksHtml(b.we
   const ck=c?(c.done?`<div class="pcard chkc"><span class="pi">${ico(IC.tick)}</span><span><b>${c.name} · ${c.date}</b><small>Done</small></span></div>`
     :`<a class="pcard chkc" href="#test"><span class="pi">${ico(IC.flag)}</span><span><b>${c.name} · ${c.date}</b><small>Test prep: coming soon</small></span></a>`):'';
   const pr=b.practice?`<a class="pcard prac" href="#practice" data-chip="${b.practice}"><span class="pi">${ico(IC.pen)}</span><span><b>Practise these topics</b><small>New questions every time</small></span></a>`:'';
-  openPop(`<div class="pophead"><small>${b.label}</small><h2 id="poptitle">${b.topic}</h2><p class="small" style="margin:.2rem 0 0">${b.detail}</p></div>${ck||pr?`<div class="popacts">${ck}${pr}</div>`:''}${list||'<p class="soonbox">New sheets coming soon</p>'}`)}
+  const ex=b.explore&&b.explore.length?`<h3>Explore</h3><div class="pminis">${b.explore.map(([id,ic,t])=>`<a class="pexp" href="#explore" data-exp="${id}"><span class="pxi">${ic}</span><b>${t}</b></a>`).join('')}</div>`:'';
+  const gm=b.games&&b.games.length?`<h3>Games</h3><div class="pminis">${b.games.filter(k=>GAMES.games[k]).map(k=>{const g=GAMES.games[k];return`<a class="pgame ${g.cls}" href="#games" data-game="${k}"><span class="emo">${g.emo}</span><b>${g.title}</b></a>`}).join('')}</div>`:'';
+  openPop(`<div class="pophead"><small>${b.label}</small><h2 id="poptitle">${b.topic}</h2><p class="small" style="margin:.2rem 0 0">${b.detail}</p></div>${ck||pr?`<div class="popacts">${ck}${pr}</div>`:''}${list||'<p class="soonbox">New sheets coming soon</p>'}${ex}${gm}`)}
 function openCheck(i){const b=SITE.blocks[i],c=b.check;
   openPop(`<div class="ckbig"><span class="pi" style="background:${c.done?'var(--goodbg)':'#FFC83D'};color:${c.done?'var(--good)':'#3B2600'}">${ico(c.done?IC.tick:IC.flag,26)}</span><small class="small">${c.done?'Done':'Coming up'}</small><h2 id="poptitle" style="color:var(--ink);margin:0">${c.name} · ${c.date}</h2><p class="small" style="font-size:1rem">${b.detail}</p>${c.done?'':'<a class="btn" href="#test">Test prep</a>'}${SHEETS.filter(x=>x[6]==='test'&&b.weeks.includes(x[0])).map(sheetRow).join('')}</div>`,true)}
 
 $('#mapin').addEventListener('click',e=>{const t=e.target.closest('.stop');if(!t||t.disabled)return;if(t.dataset.blk)openBlock(+t.dataset.blk);else if(t.dataset.chk)openCheck(+t.dataset.chk)});
 $('#pop').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePop();return}
-  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>{const c=$(`#pchips .chip[data-k="${chip}"]`);if(c)c.click()},0)}});
+  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>{const c=$(`#pchips .chip[data-k="${chip}"]`);if(c)c.click()},0);
+    if(a.dataset.game)GAMES.later(a.dataset.game);if(a.dataset.exp)wantExp=a.dataset.exp}});
+let wantExp=null;addEventListener('hashchange',()=>{if(wantExp&&location.hash==='#explore'){const el=document.getElementById(wantExp);wantExp=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),30)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 addEventListener('hashchange',()=>{closePop();if(location.hash==='#map'||!location.hash){mapW=0;drawMap()}});
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(drawMap,120)});
